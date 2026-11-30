@@ -9,6 +9,9 @@
 - adds a visually hidden keyword prefix inside the <h1>
 - turns the JS-filled empty <h2 id="logTitle"> into a <p>
 
+Pages with a "path" in CONFIG live at that path (sub-pages such as use cases);
+the others are designs in designs/<name>.html, made live with switch.sh.
+
 Usage: python3 scripts/seo.py && ./switch.sh homepage
 Only put verified facts into ORG.
 """
@@ -39,12 +42,14 @@ CONFIG = {
         "h1_prefix": "Tamoz, the AI operator for IoT equipment alarms: ",
     },
     "manufacturing": {
+        "theme": "#0a1224",  # still the old dark look
         "title": "Tamoz for Manufacturing – AI Operator for Factory Alarms",
         "description": "Tamoz watches machine and utility data in your plant, works out what each alarm means, "
                        "acts within fixed limits and asks a person before anything risky.",
         "h1_prefix": "Tamoz for manufacturing, the AI operator for factory alarms: ",
     },
     "conveyor": {
+        "path": "use-cases/belt-conveyors.html",
         "title": "Tamoz for Belt Conveyors – AI Operator for Conveyor Drives",
         "description": "Tamoz compares each conveyor drive with its peers, predicts when a failing drive "
                        "will trip, and asks a person to stop it by plan before the belt strands.",
@@ -60,14 +65,14 @@ def text(fragment):
     return html.unescape(re.sub(r"<[^>]+>", "", fragment)).strip()
 
 
-def faq(page):
+def faq(page, url):
     m = re.search(r'<dl class="faq">(.*?)</dl>', page, re.S)
     if not m:
         return None
     pairs = re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", m.group(1), re.S)
     return {
         "@type": "FAQPage",
-        "@id": SITE + "#faq",
+        "@id": url + "#faq",
         "isPartOf": {"@id": SITE + "#website"},
         "mainEntity": [
             {"@type": "Question", "name": text(q),
@@ -79,29 +84,30 @@ def faq(page):
 
 def head_block(cfg, page):
     t, d = html.escape(cfg["title"]), html.escape(cfg["description"])
+    url = SITE + cfg["path"] if cfg.get("path") else SITE
     graph = [
         ORG,
         {"@type": "WebSite", "@id": SITE + "#website", "url": SITE, "name": "Tamoz",
          "inLanguage": "en", "publisher": {"@id": SITE + "#organization"}},
-        {"@type": "WebPage", "@id": SITE + "#webpage", "url": SITE, "name": cfg["title"],
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": cfg["title"],
          "description": cfg["description"], "inLanguage": "en",
          "isPartOf": {"@id": SITE + "#website"}, "about": {"@id": SITE + "#organization"},
          "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "img/og-image.jpg"}},
     ]
-    f = faq(page)
+    f = faq(page, url)
     if f:
         graph.append(f)
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
     return f"""<!-- seo:start -->
-<link rel="canonical" href="{SITE}">
+<link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<meta name="theme-color" content="#0a1224">
+<meta name="theme-color" content="{cfg.get('theme', '#efefeb')}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tamoz">
 <meta property="og:locale" content="en_US">
-<meta property="og:url" content="{SITE}">
+<meta property="og:url" content="{url}">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
 <meta property="og:image" content="{SITE}img/og-image.jpg">
@@ -149,4 +155,4 @@ def process(path, cfg):
 
 
 for name, cfg in CONFIG.items():
-    process(ROOT / "designs" / f"{name}.html", cfg)
+    process(ROOT / (cfg.get("path") or f"designs/{name}.html"), cfg)

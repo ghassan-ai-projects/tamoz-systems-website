@@ -7,7 +7,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<meta name="theme-color" content="#0a1224">
+<meta name="theme-color" content="#efefeb">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tamoz">
 <meta property="og:locale" content="en_US">
@@ -128,280 +128,7 @@
 }
 </script>
 <!-- seo:end -->
-<style>
-.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-/* Layout concept: the page opens at night inside one isometric world, then moves into daylight
-   sections in the logo's navy, white and signal blue. Amber, red and mint keep the meaning they
-   have in the animation: working, alarm, recovered. Single look by choice. */
-:root{
-  --night:#0a1224;
-  --ink:#eaf0f9;
-  --muted:#a3b2cb;
-  --hair:rgba(190,208,235,.18);
-  --alarm:#ff6347;
-  --lantern:#ffc857;
-  --clear:#7df2c6;
-  --silent:#a7b3c8;
-  --tag-bg:rgba(10,18,36,.84);
-  --blue:#0256fc;
-  --blue-lite:#8fb7ff;
-  --logo-navy:#0a1a31;
-  --paper:#f5f7fb;
-  --white:#ffffff;
-  --slate:#4a5970;
-  --rule:#d7dfeb;
-  --lede:"Poppins","Helvetica Neue",Arial,sans-serif;
-  --display:"Barlow Condensed","Arial Narrow","Helvetica Neue",sans-serif;
-  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
-  --data:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  color-scheme:dark;
-}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--night);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45}
-*{box-sizing:border-box}
-.stage{position:relative;height:clamp(790px,calc(100vh - 64px),900px);overflow:hidden;display:grid;
-  grid-template-columns:minmax(400px,32%) 1fr;grid-template-rows:auto 1fr auto;background:var(--night)}
-.viewport{position:absolute;inset:0;overflow:hidden}
-.viewport canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.viewport::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
-  background:
-    linear-gradient(90deg,rgba(10,18,36,.97) 0,rgba(10,18,36,.93) 27%,rgba(10,18,36,0) 41%),
-    linear-gradient(0deg,rgba(10,18,36,.95) 0,rgba(10,18,36,.86) 76px,rgba(10,18,36,0) 150px)}
-
-.lede,.log,.shift{position:relative;z-index:3}
-.lede{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:14px;
-  padding-block:28px 0;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:16px}
-h1{margin:0;font-family:var(--lede);font-weight:600;font-size:clamp(30px,min(3.05vw,5.6vh),44px);line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
-.lede p{margin:0;font-family:var(--lede);color:var(--muted);max-width:44ch;font-size:14px;line-height:1.55}
-
-.log{grid-column:1;grid-row:2;align-self:end;display:flex;flex-direction:column;gap:8px;
-  padding-block:18px 18px;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:16px;min-width:0}
-.log-zone{margin:0;font-family:var(--data);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--lantern)}
-.log .log-title{margin:0;font-family:var(--display);font-weight:500;font-size:25px;line-height:1.08;text-wrap:balance}
-#lines{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;min-height:206px}
-#lines li{display:grid;grid-template-columns:42px 1fr;gap:8px;font-family:var(--data);font-size:13px;line-height:1.42;color:var(--muted);animation:rise .4s ease-out both}
-#lines li b{font-weight:400;opacity:.72}
-#lines li:last-child{color:var(--ink)}
-#lines li span{min-width:0}
-#lines li.plain{grid-template-columns:1fr}
-@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-
-.shift{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;
-  border-top:1px solid var(--hair);margin:0;list-style:none;
-  padding-block:0;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
-.shift li{min-width:0}
-.shift button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;width:100%;height:100%;min-height:76px;padding:11px 12px 12px 0;cursor:pointer;position:relative}
-.shift button::before{content:"";position:absolute;left:0;right:10px;top:-1px;height:2px;background:var(--lantern);transform:scaleX(var(--p,0));transform-origin:left}
-.shift button:focus-visible{outline:2px solid var(--lantern);outline-offset:-3px;border-radius:2px}
-.s-time{font-family:var(--data);font-size:11.5px;color:var(--muted)}
-.s-name{font-weight:600;font-size:14px;line-height:1.2;color:var(--muted);transition:color .3s}
-.s-res{font-size:12px;line-height:1.25;color:var(--res,var(--muted));opacity:0;transition:opacity .5s}
-.shift li.done .s-res{opacity:1}
-.shift li.done .s-name,.shift li.now .s-name,.shift button:hover .s-name{color:var(--ink)}
-.shift li.now .s-time{color:var(--lantern)}
-
-.watch{position:absolute;z-index:3;top:calc(20px + env(safe-area-inset-top,0px));right:max(24px,env(safe-area-inset-right,0px));padding:7px 9px 7px 13px;border-radius:6px;background:var(--tag-bg);
-  display:grid;grid-template-columns:auto auto;align-items:center;column-gap:12px;text-align:right}
-.watch small{grid-column:1;font-family:var(--data);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.watch time{grid-column:1;font-family:var(--data);font-size:30px;font-weight:400;line-height:1.1;font-variant-numeric:tabular-nums}
-.watch button{all:unset;grid-column:2;grid-row:1/3;width:34px;height:34px;border:1px solid var(--hair);border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:var(--tag-bg)}
-.watch button:hover{border-color:var(--muted)}
-.watch button:focus-visible{outline:2px solid var(--lantern);outline-offset:2px}
-.watch svg{width:12px;height:12px;fill:currentColor}
-
-#tags{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.tag{position:absolute;left:0;top:0;will-change:transform;transition:opacity .45s;--c:var(--clear)}
-.tag[data-st=alarm]{--c:var(--alarm)}
-.tag[data-st=check],.tag[data-st=wait]{--c:var(--lantern)}
-.tag[data-st=silent]{--c:var(--silent)}
-.tag[data-st=tower]{--c:var(--lantern)}
-.tag-in{position:absolute;bottom:20px;left:0;transform:translateX(calc(-50% + var(--ox,0px)));display:flex;flex-direction:column;gap:1px;
-  white-space:nowrap;background:var(--tag-bg);border:1px solid color-mix(in srgb,var(--c) 42%,transparent);border-radius:4px;padding:4px 8px;font-family:var(--data);font-size:11px;line-height:1.3}
-.tag::after{content:"";position:absolute;left:-.5px;bottom:0;width:1px;height:20px;background:color-mix(in srgb,var(--c) 70%,transparent)}
-.tag-k{color:var(--muted)}
-.tag-v{color:var(--ink);font-variant-numeric:tabular-nums}
-.tag-v::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:1px}
-.tag-sub,.spark{display:none}
-.tag.on .tag-in{padding:8px 11px 9px;gap:2px;min-width:176px}
-.tag.on .tag-v{font-size:21px;line-height:1.2;color:var(--c)}
-.tag.on .tag-v::before{display:none}
-.tag.on .tag-sub{display:block;color:var(--muted)}
-.tag.on .spark{display:block;width:100%;height:30px;margin-top:4px;overflow:visible}
-.tag[data-st=silent] .tag-in{border-style:dashed}
-.spark polyline{fill:none;stroke:var(--c);stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.spark line{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3;vector-effect:non-scaling-stroke;opacity:.65}
-
-
-/* ---------- site chrome ---------- */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--night)}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:28px;height:64px;background:var(--night);border-bottom:1px solid var(--hair);
-  padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px));font-family:var(--lede)}
-.logo{display:block;color:var(--ink);line-height:0}
-.logo svg{display:block;height:34px;width:calc(34px * 4.173)}
-.logo:focus-visible,.bar nav a:focus-visible,.case button:focus-visible,.foot a:focus-visible{outline:2px solid var(--blue-lite);outline-offset:3px;border-radius:2px}
-.bar nav{display:flex;gap:24px;margin-left:auto}
-.bar nav a{color:var(--muted);font-size:14px;text-decoration:none;white-space:nowrap}
-.bar nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:0;border-radius:6px;background:var(--blue);color:#fff;font-family:var(--lede);font-weight:500;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap}
-.btn:hover{background:#1c69ff}
-.btn:focus-visible{outline:2px solid var(--blue-lite);outline-offset:2px}
-.btn-small{min-height:38px;padding:0 16px;font-size:14px}
-.btn-quiet{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(234,240,249,.32)}
-.btn-quiet:hover{background:rgba(234,240,249,.08)}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
-
-/* ---------- sections ---------- */
-.sec{background:var(--paper);color:var(--logo-navy);font-family:var(--lede);padding-block:clamp(56px,8vw,104px);scroll-margin-top:64px}
-#top{scroll-margin-top:64px}
-.sec-white{background:var(--white)}
-.sec-night{background:var(--logo-navy);color:var(--ink)}
-.wrap{max-width:1200px;margin:0 auto;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
-.eyebrow{margin:0 0 12px;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--blue)}
-.sec-night .eyebrow{color:var(--blue-lite)}
-.sec h2{margin:0;font-weight:600;font-size:clamp(28px,3.3vw,44px);line-height:1.12;letter-spacing:-.015em;max-width:22ch;text-wrap:balance}
-.intro{margin:16px 0 0;max-width:62ch;font-size:16px;line-height:1.65;color:var(--slate)}
-.sec-night .intro{color:var(--muted)}
-.ref{font-size:.68em;vertical-align:super;line-height:0;margin-left:1px;color:var(--blue);text-decoration:none;font-weight:500}
-.ref:hover{text-decoration:underline}
-
-/* the gap */
-.table-scroll{margin-top:40px;overflow-x:auto}
-.gap{width:100%;min-width:720px;border-collapse:collapse;font-size:15px;line-height:1.6}
-.gap thead th{text-align:left;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-weight:400;font-size:12px;letter-spacing:.05em;color:var(--slate);padding:0 24px 12px 0;border-bottom:2px solid var(--logo-navy)}
-.gap tbody th{text-align:left;font-weight:600;width:25%;padding:22px 28px 22px 0;vertical-align:top;line-height:1.35;font-size:16px}
-.gap td{padding:22px 28px 22px 0;vertical-align:top;color:var(--slate);width:40%}
-.gap td:last-child{color:var(--logo-navy);width:35%;padding-right:0}
-.gap tbody tr{border-bottom:1px solid var(--rule)}
-
-/* how it works */
-.flow{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;position:relative;counter-reset:step}
-.flow li{counter-increment:step;padding-top:26px;border-top:2px solid var(--logo-navy);position:relative;min-width:0}
-.flow li::before{content:counter(step);position:absolute;top:-14px;left:0;width:26px;height:26px;border-radius:50%;background:var(--logo-navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:500}
-.flow li:last-child{border-top-color:var(--blue)}
-.flow li:last-child::before{background:var(--blue)}
-.who{display:block;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--slate);margin-bottom:8px;min-height:2.6em;line-height:1.3}
-.flow h3{margin:0 0 8px;font-weight:600;font-size:20px}
-.flow p{margin:0;font-size:14.5px;line-height:1.6;color:var(--slate)}
-.loop{margin:26px 0 0;margin-left:calc(20% + 5px);margin-right:calc(10% - 12px);height:34px;border:2px solid var(--blue);border-top:0;border-radius:0 0 10px 10px;position:relative;text-align:center}
-.loop::before{content:"";position:absolute;left:-7px;top:-9px;border:6px solid transparent;border-bottom:9px solid var(--blue);border-top:0}
-.loop span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);background:var(--white);padding:0 14px;font-size:13.5px;font-weight:500;color:var(--blue);white-space:nowrap}
-
-/* limits */
-.rules{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
-.rule-col{border-top:3px solid var(--c);padding-top:16px;min-width:0}
-.rule-col h3{margin:0 0 12px;font-weight:600;font-size:19px}
-.rule-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.55;color:#c8d3e4}
-.facts{margin:52px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;border-top:1px solid var(--hair);padding-top:26px}
-.facts dt{font-weight:600;font-size:15px}
-.facts dd{margin:5px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted)}
-
-/* use cases */
-.cases{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px}
-.case{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-.case.wide{grid-column:span 2}
-.case canvas{display:block;width:100%;height:230px;background:var(--night);border-radius:4px}
-.case h3{margin:18px 0 8px;font-weight:600;font-size:19px;line-height:1.25}
-.case p{margin:0 0 12px;font-size:14.5px;line-height:1.6;color:var(--slate);max-width:62ch}
-.case button{all:unset;margin-top:auto;cursor:pointer;color:var(--blue);font-weight:500;font-size:14.5px;border-bottom:1px solid currentColor;line-height:1.5}
-.case button:hover{color:#0040c4}
-
-/* pilot */
-.pilot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,80px)}
-.agree{margin:32px 0 12px;font-weight:600;font-size:16px}
-.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:15px;line-height:1.5}
-.ticks li{display:grid;grid-template-columns:18px 1fr;gap:10px}
-.ticks li::before{content:"";width:12px;height:6px;margin:6px 0 0 2px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
-.phases{list-style:none;margin:0;padding:0;counter-reset:ph;border-left:2px solid var(--rule)}
-.phases li{counter-increment:ph;position:relative;padding:0 0 28px 28px}
-.phases li:last-child{padding-bottom:0}
-.phases li::before{content:counter(ph);position:absolute;left:-14px;top:-2px;width:26px;height:26px;border-radius:50%;background:var(--logo-navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:500}
-.phases span{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:12px;color:var(--slate)}
-.phases h3{margin:2px 0 4px;font-weight:600;font-size:18px}
-.phases p{margin:0;font-size:14.5px;line-height:1.6;color:var(--slate);max-width:50ch}
-
-/* faq */
-.faq{margin:40px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
-.faq>div{padding:20px 0;border-top:1px solid var(--rule);min-width:0}
-.faq dt{font-weight:600;font-size:16px;line-height:1.35}
-.faq dd{margin:7px 0 0;font-size:14.5px;line-height:1.6;color:var(--slate)}
-
-/* contact */
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,80px);align-items:start}
-#pilotForm{display:flex;flex-direction:column;gap:16px;align-items:flex-start;min-width:0}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%}
-.field{display:flex;flex-direction:column;gap:6px;width:100%;min-width:0}
-.field label{font-size:13.5px;color:var(--muted)}
-.field input,.field select,.field textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid rgba(190,208,235,.3);border-radius:6px;background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:15px}
-.field select option{color:#0a1a31}
-.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--blue-lite);outline-offset:1px}
-.form-status{margin:0;font-size:14px;line-height:1.5;color:var(--lantern)}
-.form-status.ok{color:var(--clear)}
-.btn:disabled{opacity:.6;cursor:wait}
-
-/* footer */
-.foot{background:var(--night);color:var(--muted);font-family:var(--lede);padding-block:44px 36px;border-top:1px solid var(--hair);font-size:13px}
-.foot h2{margin:0 0 10px;font-size:13px;font-weight:500;color:var(--ink)}
-.foot ol{margin:0;padding-left:20px;columns:2;column-gap:44px;line-height:1.75}
-.foot li{break-inside:avoid}
-.foot ol a{color:var(--muted)}
-.foot ol a:hover{color:var(--ink)}
-#sources{scroll-margin-top:80px}
-.foot-end{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;margin-top:34px;padding-top:24px;border-top:1px solid var(--hair)}
-.foot-end p{margin:0;max-width:60ch}
-
-@media (max-width:1040px){
-  .bar nav{display:none}
-  .bar .btn{margin-left:auto}
-  .flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
-  .who{min-height:0}
-  .loop{display:none}
-  .cases{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .case.wide{grid-column:span 2}
-  .case:nth-child(7){grid-column:span 2}
-}
-@media (max-width:860px){
-  .bar{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));height:58px}
-  .logo svg{height:28px;width:calc(28px * 4.173)}
-  .sec{scroll-margin-top:58px}
-  #top{scroll-margin-top:58px}
-  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  .flow,.rules,.facts,.pilot,.faq,.contact,.two{grid-template-columns:minmax(0,1fr)}
-  .cases{grid-template-columns:minmax(0,1fr)}
-  .case.wide,.case:nth-child(7){grid-column:auto}
-  .case canvas{height:210px}
-  .foot ol{columns:1}
-  .table-scroll{overflow-x:visible}
-  .gap{min-width:0;display:block}
-  .gap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .gap tbody,.gap tbody tr,.gap tbody th,.gap td{display:block;width:auto;padding-right:0}
-  .gap tbody tr{padding-block:20px}
-  .gap tbody th,.gap td{padding-block:0}
-  .gap td{margin-top:8px}
-  .gap td:last-child{font-weight:500;width:auto}
-}
-@media (max-width:860px){
-  html,body{height:auto}
-  .stage{display:flex;flex-direction:column;height:auto;min-height:0;overflow:visible}
-  .lede{order:1;padding-block:20px 14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  h1{font-size:clamp(30px,8.6vw,40px)}
-  .viewport{order:2;position:relative;inset:auto;width:100%;max-width:100%;aspect-ratio:1/.92;flex:none}
-  .viewport::after{background:none}
-  .watch{top:8px;right:max(12px,env(safe-area-inset-right,0px))}
-  .watch time{font-size:22px}
-  .shift{order:3;display:flex;overflow-x:auto;scrollbar-width:none;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  .shift::-webkit-scrollbar{display:none}
-  .shift li{flex:0 0 136px}
-  .log{order:4;padding-block:14px 26px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  #lines{min-height:236px}
-  .tag:not(.on):not(.keep){opacity:0!important}
-  .tag.on .tag-in{min-width:150px}
-}
-@media (prefers-reduced-motion:reduce){
-  #lines li{animation:none}
-  .tag,.s-name,.s-res{transition:none}
-}
-</style>
+<link rel="stylesheet" href="/css/site.css">
 
 </head>
 <body>
@@ -420,15 +147,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </header>
 
 <main>
-<section class="stage" id="top" aria-label="Introduction">
-  <header class="lede">
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="hero-in">
+    <p class="chip">AI operator for physical equipment</p>
     <h1><span class="visually-hidden">Tamoz, the AI operator for IoT equipment alarms: </span>IoT that acts, learns and improves.</h1>
-    <p>Tamoz turns sensor data into decisions. It watches your equipment around the clock, works out what each change means, acts within fixed limits and asks a person before anything risky. It remembers how every case ended and uses that the next time.</p>
+    <p class="lead">Tamoz turns sensor data into decisions. It watches your equipment around the clock, works out what each change means, acts within fixed limits and asks a person before anything risky. It remembers how every case ended and uses that the next time.</p>
     <div class="cta-row">
       <a class="btn" href="#contact">Request a pilot</a>
-      <a class="btn btn-quiet" href="#how">How it works</a>
+      <a class="btn btn-quiet" href="#film">Watch an example night</a>
     </div>
-  </header>
+  </div>
+</section>
+
+<section class="film" id="film" aria-label="Example night · seven sites · one agent">
+  <p class="film-top">Seven sites · one agent · until morning</p>
+  <div class="film-ticks" aria-hidden="true"></div>
 
   <div class="viewport" id="vp">
     <canvas id="world" role="img" aria-label="An isometric night landscape with a pig barn, fish ponds, an EV charging station, a data centre, a water plant, a supermarket and a container yard, all watched by a lantern tower on a lake."></canvas>
@@ -476,23 +209,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 </section>
 
-<section class="sec sec-white" id="how">
+<section class="sec sec-night" id="how">
   <div class="wrap">
     <p class="eyebrow">How it works</p>
     <h2>From sensor reading to confirmed recovery</h2>
     <p class="intro">Tamoz connects to the sensors and alarm outputs you already run. A case stays open until the readings show the problem is gone.</p>
     <ol class="flow">
-      <li><span class="who">Rules, always on</span><h3>Watch</h3><p>A deterministic layer reads every sensor around the clock and applies your rules. Normal readings never reach the AI, so they cost nothing.</p></li>
-      <li><span class="who">AI agent, on change only</span><h3>Judge</h3><p>When the situation changes, the agent wakes. It checks whether the problem is real, what else could explain it and how sure it can be.</p></li>
-      <li><span class="who">AI decides, limits apply</span><h3>Act</h3><p>It takes a pre-approved action or alerts the right person. Fixed rules and the device's own firmware control how far any action goes.</p></li>
-      <li><span class="who">Rules, always on</span><h3>Verify</h3><p>It keeps watching the readings. "On my way" doesn't close a case. If nothing improves, it moves to the next person on the list.</p></li>
-      <li><span class="who">Case memory</span><h3>Learn</h3><p>It records what happened and how the case ended. The next similar event starts from that history, and every decision can be replayed.</p></li>
+      <li><svg class="ico" viewBox="0 0 160 120" aria-hidden="true"><path d="M20 10V110M50 10V110M80 10V110M140 10V110M110 10V48"/><path class="hl" d="M110 72V110"/><path class="x" d="M110 49V56M110 64V71M99 60H106M114 60H121"/></svg><span class="who">Rules, always on</span><h3>Watch</h3><p>A deterministic layer reads every sensor around the clock and applies your rules. Normal readings never reach the AI, so they cost nothing.</p></li>
+      <li><svg class="ico" viewBox="0 0 160 120" aria-hidden="true"><path d="M10 10C40 10 50 60 80 60M10 110C40 110 50 60 80 60M10 60H68"/><path class="hl" d="M92 60H150"/><path class="x" d="M80 49V56M80 64V71M69 60H76M84 60H91"/></svg><span class="who">AI agent, on change only</span><h3>Judge</h3><p>When the situation changes, the agent wakes. It checks whether the problem is real, what else could explain it and how sure it can be.</p></li>
+      <li><svg class="ico" viewBox="0 0 160 120" aria-hidden="true"><path d="M10 60H68"/><rect x="112" y="36" width="40" height="48"/><path class="hl" d="M92 60H112M104 54l8 6-8 6"/><path class="x" d="M80 49V56M80 64V71M69 60H76M84 60H91"/></svg><span class="who">AI decides, limits apply</span><h3>Act</h3><p>It takes a pre-approved action or alerts the right person. Fixed rules and the device's own firmware control how far any action goes.</p></li>
+      <li><svg class="ico" viewBox="0 0 160 120" aria-hidden="true"><path d="M10 60H40C55 60 55 18 72 18S90 60 104 60" /><path d="M10 60H150" stroke-dasharray="2 5"/><path class="hl" d="M104 60H128"/><path class="x" d="M140 49V56M140 64V71M129 60H136M144 60H151"/></svg><span class="who">Rules, always on</span><h3>Verify</h3><p>It keeps watching the readings. "On my way" doesn't close a case. If nothing improves, it moves to the next person on the list.</p></li>
+      <li><svg class="ico" viewBox="0 0 160 120" aria-hidden="true"><circle cx="80" cy="60" r="44"/><path class="hl" d="M80 16A44 44 0 0 1 124 60"/><path class="x" d="M124 49V56M124 64V71M113 60H120M128 60H135"/></svg><span class="who">Case memory</span><h3>Learn</h3><p>It records what happened and how the case ended. The next similar event starts from that history, and every decision can be replayed.</p></li>
     </ol>
     <div class="loop" aria-hidden="true"><span>Every closed case informs the next decision</span></div>
   </div>
 </section>
 
-<section class="sec sec-night" id="limits">
+<section class="sec" id="limits">
   <div class="wrap">
     <p class="eyebrow">Safety limits</p>
     <h2>The AI decides what. Fixed rules decide how much.</h2>
@@ -519,6 +252,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <h2>One agent for many kinds of equipment</h2>
     <p class="intro">A new kind of site is added as configuration, without changing the core. Pick any example to watch it play out in the animation.</p>
     <div class="cases">
+      <a class="case feature" href="/use-cases/belt-conveyors.html"><img src="/img/case-belt-conveyors.jpg" alt="" width="1000" height="548" loading="lazy" decoding="async"><div class="feat"><p class="chip">Case study · simulation</p><h3>Belt conveyors: catch a failing drive before it strands a loaded belt</h3><p>On a simulated 60 m conveyor with three drives, Tamoz flagged a drying bearing 4 h 49 min before its trip, emptied the belt and stopped the drive by plan. Seven fault stories, each graded against doing nothing.</p><span class="go">Read the case study</span></div></a>
       <article class="case wide"><canvas data-zone="0" aria-hidden="true"></canvas><h3>Pig and poultry barns</h3><p>When ventilation fails, animals can die within hours. Tamoz follows temperature, CO₂ and fan current, alerts people in order and opens emergency vents if you've approved that action.</p><button type="button" data-jump="0">Watch the barn</button></article>
       <article class="case"><canvas data-zone="1" aria-hidden="true"></canvas><h3>Fish farms</h3><p>Oxygen can fall fast overnight. Tamoz starts aerators within set limits and confirms the pond recovers.</p><button type="button" data-jump="1">Watch the pond</button></article>
       <article class="case"><canvas data-zone="2" aria-hidden="true"></canvas><h3>EV charging networks</h3><p>A Techniche study of 5,000 chargers found 70% of malfunctions could be fixed remotely.<a class="ref" href="#sources">5</a> Tamoz restarts within limits and sends a technician only when needed.</p><button type="button" data-jump="2">Watch the charger</button></article>
@@ -530,7 +264,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 </section>
 
-<section class="sec sec-white" id="pilot">
+<section class="sec" id="pilot">
   <div class="wrap pilot">
     <div>
       <p class="eyebrow">Pilot</p>
@@ -614,6 +348,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <a class="logo" href="#top" aria-label="Tamoz, back to top"><svg role="img" aria-hidden="true"><use href="#tamoz-logo"/></svg></a>
       <p>The night shown in the animation is an example. Its scenarios and readings are illustrative.</p>
     </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#how">How it works</a>
+      <a href="#use-cases">Use cases</a>
+      <a href="/use-cases/belt-conveyors.html">Belt conveyors</a>
+      <a href="#pilot">Pilot</a>
+      <a href="#contact">Contact</a>
+      <span>© 2026 Tamoz</span>
+    </nav>
   </div>
 </footer>
 
@@ -1514,7 +1256,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     phone = matchMedia('(max-width:860px)').matches;
     if (phone) free = { x: 0, y: 0, w: W, h: H };
     else {
-      const left = document.querySelector('.lede').getBoundingClientRect().right - r.left;
+      const left = document.querySelector('.log').getBoundingClientRect().right - r.left;
       const bottom = shiftEl.getBoundingClientRect().top - r.top;
       free = { x: left * .9, y: 0, w: W - left * .9, h: bottom };
     }
@@ -1553,7 +1295,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
     if (!reduce) { playing = true; paintToggle(); }
     seek(+b.dataset.jump);
-    document.getElementById('top').scrollIntoView();
+    document.getElementById('film').scrollIntoView();
   }));
 
   // The form has no inbox behind it yet: say so instead of pretending to send.

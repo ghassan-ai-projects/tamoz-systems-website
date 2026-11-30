@@ -17,3 +17,4 @@
 ## Pages
 
 - [Homepage](https://tamoz-systems.com/): the problem, how it works, safety limits, use cases, pilot, FAQ, pilot request.
+- [Belt conveyors](https://tamoz-systems.com/use-cases/belt-conveyors.html): use case for multi-drive belt conveyors. Tamoz compares each drive with its peers, predicts when a failing drive will trip, empties the belt and asks a person to stop that drive by plan. Results so far are from simulation only (a 60 m conveyor with three drives), not a customer site.
