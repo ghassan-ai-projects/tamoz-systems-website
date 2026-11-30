@@ -37,6 +37,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--paper);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.5;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:"ss01","cv11"}
@@ -346,6 +347,7 @@ h1{margin:0;font-weight:400;font-size:clamp(44px,5.4vw,80px);line-height:1.02;le
   .case canvas{height:220px}
   .case.feature{grid-template-columns:minmax(0,1fr)}
   .case.feature img{min-height:0;height:220px}
+  .pilot .eyebrow{margin-right:0}
   .phases{margin-top:40px}
   .phases li{grid-template-columns:minmax(0,1fr)}
   .phases span{grid-row:auto;margin-bottom:6px}
