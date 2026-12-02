@@ -1,0 +1,99 @@
+/* Privacy consent banner and settings dialog (js/consent.js).
+   Tamoz look: warm grey paper card, Inter Tight at regular weight, mono uppercase labels over a
+   tick ruler, square-ish dark buttons with the yellow crosshair. Self-contained (own --tc-* tokens),
+   so it also works on pages that don't load site.css. "Reject optional" and "Accept all" share
+   size, colour and weight: refusing is as easy as agreeing. */
+:root{
+  --tc-paper:#efefeb;
+  --tc-card:#e6e6e1;
+  --tc-fg:#161616;
+  --tc-fg2:#55554f;
+  --tc-fg3:#8b8b85;
+  --tc-rule:#d1d1ca;
+  --tc-mark:#ffc857;
+  --tc-sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --tc-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+html.tc-locked,html.tc-locked body{overflow:hidden}
+
+.tc-overlay{position:fixed;inset:0;z-index:990;background:rgba(22,22,22,.42);
+  -webkit-backdrop-filter:blur(6px) saturate(.85);backdrop-filter:blur(6px) saturate(.85);
+  opacity:0;transition:opacity .35s ease}
+.tc-overlay.is-visible{opacity:1}
+
+.tc-banner{position:fixed;z-index:1000;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));
+  width:min(640px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;
+  padding:clamp(22px,3vw,36px);border-radius:16px;background:var(--tc-paper);color:var(--tc-fg);
+  box-shadow:0 0 0 1px var(--tc-rule),0 30px 80px -20px rgba(0,0,0,.45);
+  font-family:var(--tc-sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  opacity:0;transform:translate(-50%,16px);transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.tc-banner.is-visible{opacity:1;transform:translate(-50%,0)}
+/* blocking: centred over the dimmed page */
+.tc-banner--blocking{top:50%;bottom:auto;transform:translate(-50%,calc(-50% + 16px))}
+.tc-banner--blocking.is-visible{transform:translate(-50%,-50%)}
+.tc-banner:focus{outline:0}
+
+.tc-eyebrow{margin:0 0 22px;padding-bottom:14px;font-family:var(--tc-mono);font-size:11.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--tc-fg);
+  background:repeating-linear-gradient(90deg,var(--tc-fg3) 0 1px,transparent 1px 9px) left bottom/100% 6px no-repeat}
+.tc-title{margin:0 0 12px;font-family:var(--tc-sans);font-weight:400;font-size:clamp(24px,3vw,32px);line-height:1.08;
+  letter-spacing:-.02em;color:var(--tc-fg);text-wrap:balance}
+.tc-text{margin:0 0 24px;color:var(--tc-fg2);text-wrap:pretty}
+.tc-banner a,.tc-dialog a{color:var(--tc-fg);text-underline-offset:3px}
+.tc-banner a:hover,.tc-dialog a:hover{color:var(--tc-fg2)}
+
+.tc-actions{display:flex;flex-wrap:wrap;gap:10px}
+.tc-actions .tc-btn:not(.tc-btn--quiet){flex:1 1 170px}
+.tc-actions .tc-btn--quiet{margin-right:auto}
+.tc-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;min-height:44px;padding:0 12px 0 14px;
+  border:0;border-radius:3px;background:var(--tc-fg);color:#fff;font-family:var(--tc-mono);font-size:11.5px;
+  letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.tc-btn::after{content:"";width:15px;height:15px;flex:none;background:
+  linear-gradient(var(--tc-mark),var(--tc-mark)) 50% 0/1.5px 5px no-repeat,
+  linear-gradient(var(--tc-mark),var(--tc-mark)) 50% 100%/1.5px 5px no-repeat,
+  linear-gradient(var(--tc-mark),var(--tc-mark)) 0 50%/5px 1.5px no-repeat,
+  linear-gradient(var(--tc-mark),var(--tc-mark)) 100% 50%/5px 1.5px no-repeat;transition:transform .35s}
+.tc-btn:hover{background:#2a2a2a}
+.tc-btn:hover::after{transform:rotate(90deg)}
+.tc-btn--quiet{background:transparent;color:var(--tc-fg);box-shadow:inset 0 0 0 1px rgba(22,22,22,.22)}
+.tc-btn--quiet::after{--tc-mark:var(--tc-fg)}
+.tc-btn--quiet:hover{background:rgba(22,22,22,.05)}
+.tc-btn:focus-visible,.tc-switch:focus-visible,.tc-close:focus-visible{outline:2px solid var(--tc-fg);outline-offset:3px}
+
+/* settings dialog */
+.tc-dialog{width:min(620px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;
+  border-radius:16px;background:var(--tc-paper);color:var(--tc-fg);overflow:auto;
+  box-shadow:0 0 0 1px var(--tc-rule),0 30px 80px -20px rgba(0,0,0,.5);font-family:var(--tc-sans);font-size:15px;line-height:1.5}
+.tc-dialog::backdrop{background:rgba(22,22,22,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tc-dialog__inner{position:relative;padding:clamp(22px,3vw,36px)}
+.tc-dialog .tc-eyebrow{margin-right:52px}
+.tc-close{position:absolute;top:clamp(14px,2vw,26px);right:clamp(14px,2vw,26px);display:grid;place-items:center;
+  width:40px;height:40px;padding:0;border:0;border-radius:3px;background:var(--tc-card);color:var(--tc-fg);cursor:pointer}
+.tc-close:hover{background:var(--tc-rule)}
+.tc-close svg{width:18px;height:18px}
+.tc-cat{margin-bottom:10px;padding:16px 18px;border-radius:8px;background:var(--tc-card)}
+.tc-cat__head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tc-cat__title{font-family:var(--tc-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tc-fg)}
+.tc-cat__always{font-family:var(--tc-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--tc-fg3)}
+.tc-cat p{margin:8px 0 0;font-size:14px;color:var(--tc-fg2)}
+.tc-dialog .tc-actions{margin-top:22px}
+.tc-switch{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:44px;height:24px;margin:0;
+  border-radius:12px;background:#c4c4bd;cursor:pointer;transition:background-color .2s}
+.tc-switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s}
+.tc-switch:checked{background:var(--tc-fg)}
+.tc-switch:checked::after{transform:translateX(20px);background:var(--tc-mark)}
+
+/* footer trigger: looks like the footer links around it */
+button[data-consent-settings]{padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer}
+
+@media (max-width:600px){
+  .tc-banner,.tc-banner--blocking{top:auto;bottom:0;width:100%;max-height:88dvh;border-radius:16px 16px 0 0;
+    padding-bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translate(-50%,24px)}
+  .tc-banner.is-visible,.tc-banner--blocking.is-visible{transform:translate(-50%,0)}
+  .tc-actions .tc-btn{flex:1 1 100%}
+  .tc-actions .tc-btn--quiet{order:3;margin-right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .tc-overlay,.tc-banner,.tc-btn::after{transition:none}
+}
