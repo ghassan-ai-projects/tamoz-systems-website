@@ -12,6 +12,8 @@ Tamoz is a physical AI agent for the equipment you already run: it watches senso
 | `designs/homepage.html` | General homepage (sites such as cold chain, data centres, EV charging, farms). |
 | `designs/manufacturing.html` | "Tamoz for Manufacturing" (press hall, compressed air, CNC, process water, ovens). |
 | `use-cases/belt-conveyors.html` | Use-case page "Tamoz for belt conveyors" (multi-drive belt conveyors in mining, aggregates, cement, ports, power and bulk terminals), linked from the homepage's use cases. Its animation replays one simulated test day. Served directly, not through `switch.sh`. |
+| `imprint.html`, `privacy.html` | Imprint (§ 5 DDG) and privacy policy. Hand-written, not processed by `seo.py`. Update the privacy policy before adding any new outside service. |
+| `js/consent.js`, `css/consent.css` | Consent banner, settings dialog and Google Tag Manager loader (Consent Mode v2), loaded by every page. Categories: Statistics (GA4) and Marketing (Google Ads, Meta Pixel, LinkedIn Insight Tag). Set `GTM_ID` at the top of the script; GTM loads only after consent. The header comment says how to set consent checks in GTM. Tags placed directly in a page need `<script type="text/plain" data-consent="marketing">`. New tool: add it to `privacy.html` and `CATEGORIES`, then bump `VERSION`. |
 | `css/site.css` | Shared styles for the homepage and the use-case pages (light page, animation in a rounded frame). `designs/manufacturing.html` still has its own inline styles and the old dark look. |
 | `switch.sh` | Chooses which design is live. |
 | `scripts/seo.py` | SEO/GEO pass: title, description, canonical, Open Graph, JSON-LD (incl. FAQ), hidden H1 keywords. Re-run after editing a design. |
@@ -50,7 +52,7 @@ Then open <http://127.0.0.1:8765/> for the live page, `/designs/<name>.html` for
 
 ## Known gaps
 
-- The pilot request form posts to Formspree (`https://formspree.io/f/mjywbebj`) with `fetch`, and without JS it posts directly. Submissions go to the inbox set in the Formspree dashboard. The form still needs a privacy note and a privacy page.
+- The pilot request form posts to Formspree (`https://formspree.io/f/mjywbebj`) with `fetch`, and without JS it posts directly. Submissions go to the inbox set in the Formspree dashboard. The privacy policy relies on Formspree's data processing agreement (Art. 28 GDPR), which has to be accepted in the Formspree account.
 - The designs are separate copies, so a change that should apply to all of them has to be made in each file.
 - `use-cases/belt-conveyors.html` source 4 points at `WEBSITE.md` on the streams-simulator `belt-m4-evidence` branch, which returns 404 publicly (checked 2026-11-30). Point it at a public URL once that repo or PR #60 is public.
 
