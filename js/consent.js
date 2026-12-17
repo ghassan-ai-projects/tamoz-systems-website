@@ -29,6 +29,9 @@
    so already-running scripts stop. Third-party cookies (on google.com, facebook.com,
    linkedin.com) can only be deleted by the visitor in their browser.
 
+   While no tool is installed (GTM_ID empty and no gated tag in the page) there is no banner,
+   the settings buttons stay hidden and an older stored choice is deleted.
+
    Adding a tool: describe it in privacy.html and in CATEGORIES, then bump VERSION so
    everyone is asked again. Any element with [data-consent-settings] reopens the settings. */
 (function () {
@@ -319,7 +322,17 @@
     }
   }
 
+  // Nothing to ask about until a tool is installed: no banner, no settings, nothing stored.
+  function installed() {
+    return !!GTM_ID || !!document.querySelector('script[type="text/plain"][data-consent]');
+  }
+
   function init() {
+    if (!installed()) {
+      try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+      return;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-consent-settings][hidden]'), function (b) { b.hidden = false; });
     activate(); // page scripts parsed after this file ran
     if (!current) buildBanner();
     document.addEventListener('click', function (e) {

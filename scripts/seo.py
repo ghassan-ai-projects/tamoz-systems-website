@@ -40,13 +40,8 @@ CONFIG = {
         "description": "AI agents that investigate equipment faults and coordinate responses. "
                        "A software layer for existing monitoring and control systems.",
         "h1_prefix": "Tamoz: ",
-    },
-    "manufacturing": {
-        "theme": "#0a1224",  # still the old dark look
-        "title": "Tamoz for Manufacturing – AI Operator for Factory Alarms",
-        "description": "Tamoz watches machine and utility data in your plant, works out what each alarm means, "
-                       "acts within fixed limits and asks a person before anything risky.",
-        "h1_prefix": "Tamoz for manufacturing, the AI operator for factory alarms: ",
+        "image": "img/share-home.jpg",
+        "image_alt": "Tamoz: an intelligence layer for industrial machines. A factory at night, seen from above.",
     },
     "conveyor": {
         "path": "use-cases/belt-conveyors.html",
@@ -54,6 +49,8 @@ CONFIG = {
         "description": "In simulation, Tamoz flagged a failing conveyor drive 4 h 49 min before its trip "
                        "and stopped it by plan. A person approves every stop.",
         "h1_prefix": "Tamoz for belt conveyors, tested in simulation: ",
+        "image": "img/share-belt-conveyors.jpg",
+        "image_alt": "Catch a failing drive before it strands a loaded belt. A simulated belt conveyor at night, seen from above.",
     },
 }
 
@@ -92,7 +89,7 @@ def head_block(cfg, page):
         {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": cfg["title"],
          "description": cfg["description"], "inLanguage": "en",
          "isPartOf": {"@id": SITE + "#website"}, "about": {"@id": SITE + "#organization"},
-         "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "img/og-image.jpg"}},
+         "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + cfg["image"]}},
     ]
     f = faq(page, url)
     if f:
@@ -103,21 +100,21 @@ def head_block(cfg, page):
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<meta name="theme-color" content="{cfg.get('theme', '#efefeb')}">
+<meta name="theme-color" content="#efefeb">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tamoz">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
-<meta property="og:image" content="{SITE}img/og-image.jpg">
+<meta property="og:image" content="{SITE}{cfg["image"]}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tamoz logo">
+<meta property="og:image:alt" content="{html.escape(cfg["image_alt"])}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{t}">
 <meta name="twitter:description" content="{d}">
-<meta name="twitter:image" content="{SITE}img/og-image.jpg">
+<meta name="twitter:image" content="{SITE}{cfg["image"]}">
 <script type="application/ld+json">
 {ld}
 </script>

@@ -33,6 +33,7 @@
   --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --gut:20px;
+  --blue:currentColor; /* signal waves in the logo */
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -58,6 +59,12 @@ a{color:inherit}
 .bar nav a:hover{color:var(--fg2)}
 .bar nav a[aria-current]::before{color:var(--fg)}
 .bar .btn{margin-left:auto}
+
+[hidden]{display:none!important}
+.skip{position:absolute;left:12px;top:-60px;z-index:40;padding:12px 16px;border-radius:3px;background:#fff;color:var(--fg);font-size:15px;text-decoration:none}
+.skip:focus{top:8px;outline:2px solid var(--mark)}
+#main:focus{outline:0}
+.menu-btn{display:none}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;gap:26px;min-height:40px;padding:0 12px 0 14px;border:0;border-radius:3px;
@@ -277,6 +284,8 @@ h1{margin:0;font-weight:400;font-size:clamp(44px,5.4vw,80px);line-height:1.02;le
 .contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gut);align-items:start}
 .contact h2{max-width:14ch}
 .contact .intro{margin-top:28px}
+.contact .mail{margin:18px 0 0;font-size:16px;color:var(--panel-mute)}
+.contact .mail a{display:inline-block;padding:4px 0;color:var(--panel-fg);text-underline-offset:3px}
 .contact .sign{margin:clamp(28px,3vw,44px) 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);max-width:44ch;font-size:16px;line-height:1.5;color:var(--panel-fg)}
 .contact .sign span{display:block}
 #pilotForm{display:flex;flex-direction:column;gap:22px;align-items:flex-start;min-width:0}
@@ -340,8 +349,9 @@ h1{margin:0;font-weight:400;font-size:clamp(44px,5.4vw,80px);line-height:1.02;le
 .foot-end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px var(--gut);align-items:end;margin-top:clamp(64px,8vw,120px)}
 .foot-end .logo svg{height:clamp(44px,7vw,104px);width:calc(clamp(44px,7vw,104px) * 4.173)}
 .foot-end p{margin:0;max-width:62ch;justify-self:end;font-family:var(--mono);font-size:11.5px;line-height:1.6;letter-spacing:.02em;color:var(--fg3)}
-.foot-nav{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:40px;padding-top:18px;border-top:1px solid var(--rule)}
+.foot-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:40px;padding-top:18px;border-top:1px solid var(--rule)}
 .foot-nav a{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--fg)}
+.foot-nav a,.foot-nav button{display:inline-flex;align-items:center;min-height:28px}
 .foot-nav a:hover{color:var(--fg2)}
 .foot-nav span{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--fg3)}
 
@@ -390,7 +400,16 @@ h1{margin:0;font-weight:400;font-size:clamp(44px,5.4vw,80px);line-height:1.02;le
   .flow li{grid-template-columns:minmax(0,2fr) minmax(0,3fr) minmax(0,6fr)}
 }
 @media (max-width:1040px){
+  .bar{gap:10px}
+  .menu-btn{display:block;min-width:58px;min-height:44px;margin-right:-8px;padding:0 8px;border:0;background:none;color:inherit;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
   .bar nav{display:none}
+  .bar nav.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;margin:0;
+    padding:6px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px));
+    background:var(--paper);border-bottom:1px solid var(--rule);box-shadow:0 18px 30px rgba(10,18,36,.16)}
+  .bar nav.open a,.bar.over nav.open a{display:flex;align-items:center;min-height:50px;border-bottom:1px solid var(--rule);font-size:13px;color:var(--fg)}
+  .bar nav.open a:last-child{border-bottom:0}
+  .bar nav.open a::before,.bar.over nav.open a::before{color:var(--fg2)}
   .cases{grid-template-columns:repeat(2,minmax(0,1fr))}
   .case.wide{grid-column:span 2}
   .case.wide~.case.wide{grid-column:auto}
@@ -430,6 +449,10 @@ h1{margin:0;font-weight:400;font-size:clamp(44px,5.4vw,80px);line-height:1.02;le
   .phases span{grid-row:auto;margin-bottom:6px}
   .faq>div{grid-template-columns:minmax(0,1fr);row-gap:10px}
   .foot ol{columns:1}
+  .foot li{padding:8px 0}
+  .foot-nav{gap:0 24px}
+  .foot-nav a,.foot-nav button{display:inline-flex;align-items:center;min-height:44px}
+  .foot-nav span{margin-left:0;display:inline-flex;align-items:center;min-height:44px}
   .foot-end{grid-template-columns:minmax(0,1fr)}
   .foot-end p{justify-self:start}
   .table-scroll{overflow-x:visible}
@@ -462,4 +485,8 @@ h1{margin:0;font-weight:400;font-size:clamp(44px,5.4vw,80px);line-height:1.02;le
   #lines li{animation:none}
   .tag,.s-name,.s-res{transition:none}
   .btn::after{transition:none}
+}
+@media (max-width:480px){
+  .bar .btn{padding:0 12px}
+  .bar .btn::after{display:none}
 }
