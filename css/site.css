@@ -256,7 +256,7 @@ h1{margin:0;font-weight:400;font-size:clamp(44px,5.4vw,80px);line-height:1.02;le
 .case.feature:hover .go{color:var(--mark)}
 .case.feature:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
 
-.case.feature .fine{margin-top:-4px;font-size:13.5px;color:var(--fg3)}
+.case.feature .fine{margin-top:-4px;font-size:13.5px;color:var(--panel-mute)}
 /* pilot */
 .pilot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gut)}
 .pilot>div{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
