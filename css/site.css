@@ -225,7 +225,8 @@ h1{margin:0;font-weight:400;font-size:clamp(44px,5.4vw,80px);line-height:1.02;le
 .cases{margin-top:clamp(56px,6vw,88px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px var(--gut);counter-reset:case}
 .case{counter-increment:case;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .case.wide{grid-column:span 2}
-.case canvas{display:block;width:100%;height:270px;background:var(--night);border-radius:12px}
+.case picture{display:block;width:100%}
+.case canvas,.case:not(.feature) img{display:block;object-fit:cover;width:100%;height:270px;background:var(--night);border-radius:12px}
 .case h3{margin:22px 0 10px;font-weight:400;font-size:clamp(21px,1.7vw,25px);line-height:1.15;letter-spacing:-.018em}
 .case h3::before{content:"// 0" counter(case);display:block;margin-bottom:10px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--fg3)}
 .case p{margin:0 0 18px;font-size:15.5px;line-height:1.55;color:var(--fg2);max-width:62ch}
@@ -341,6 +342,45 @@ h1{margin:0;font-weight:400;font-size:clamp(44px,5.4vw,80px);line-height:1.02;le
 .foot-nav a:hover{color:var(--fg2)}
 .foot-nav span{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--fg3)}
 
+/* ---------- home page opening: the scene fills the first screen, headline in its night sky ---------- */
+.opening{scroll-margin-top:56px}
+@media (min-width:861px){
+  .opening{position:relative;height:100vh;height:100svh;min-height:660px;margin-top:-56px;color-scheme:dark}
+  .opening .film{position:absolute;inset:0;margin:0;height:auto;border-radius:0;grid-template-columns:minmax(430px,38%) 1fr;grid-template-rows:56px minmax(0,1fr) auto}
+  .opening .film-top,.opening .film-ticks{display:none}
+  .opening .viewport::after{background:
+    linear-gradient(180deg,rgba(10,18,36,.82) 0,rgba(10,18,36,0) 110px),
+    linear-gradient(90deg,rgba(10,18,36,.96) 0,rgba(10,18,36,.88) 28%,rgba(10,18,36,0) 46%),
+    linear-gradient(0deg,rgba(10,18,36,.95) 0,rgba(10,18,36,.8) 76px,rgba(10,18,36,0) 150px)}
+  .opening .hero{position:absolute;z-index:4;left:0;top:0;padding:clamp(92px,13.5vh,168px) 0 0 28px;color:var(--ink);pointer-events:none}
+  .opening .hero-in{display:block;margin:0}
+  .opening .hero-in a{pointer-events:auto}
+  .opening .chip{margin-bottom:20px;background:rgba(190,208,235,.16)}
+  .opening h1{font-size:clamp(38px,min(4.4vw,7.8vh),96px)}
+  .opening .lead{margin-top:20px;max-width:33ch;font-size:clamp(17px,1.35vw,24px);color:var(--muted)}
+  .opening .cta-row{margin-top:26px}
+  .opening .btn{background:#fff;color:var(--fg)}
+  .opening .btn::after{--mark:var(--fg)}
+  .opening .btn:hover{background:#dfe5ee}
+  .opening .btn-quiet{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(190,208,235,.45)}
+  .opening .btn-quiet::after{--mark:var(--ink)}
+  .opening .btn-quiet:hover{background:rgba(190,208,235,.12)}
+  .opening :focus-visible{outline-color:var(--mark)}
+  .opening .watch{top:68px}
+  .opening .log .log-title{font-size:20px}
+  .opening #lines{min-height:37px;margin-top:2px}
+  .opening #lines:not(.report) li:not(:last-child){display:none}
+  .opening #lines.report{gap:2px}
+  .opening #lines li span{text-wrap:pretty}
+  .bar.over{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--ink)}
+  .bar.over .logo,.bar.over nav a{color:var(--ink)}
+  .bar.over nav a::before,.bar.over nav a:hover{color:var(--muted)}
+  .bar.over .btn{background:#fff;color:var(--fg)}
+  .bar.over .btn::after{--mark:var(--fg)}
+  .bar.over .btn:hover{background:#dfe5ee}
+  .bar.over :focus-visible{outline-color:#ffc857}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:1180px){
   .hero-in>*{grid-column:2/12}
@@ -377,7 +417,7 @@ h1{margin:0;font-weight:400;font-size:clamp(44px,5.4vw,80px);line-height:1.02;le
   .rules{gap:40px}
   .cases{grid-template-columns:minmax(0,1fr);gap:48px}
   .case.wide,.case:nth-child(n){grid-column:auto}
-  .case canvas{height:220px}
+  .case canvas,.case:not(.feature) img{height:220px}
   .case.feature{grid-template-columns:minmax(0,1fr)}
   .case.feature img{min-height:0;height:220px}
   .pilot .eyebrow{margin-right:0}

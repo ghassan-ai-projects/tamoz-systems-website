@@ -9,7 +9,7 @@ Tamoz is a physical AI agent for the equipment you already run: it watches senso
 | Path | Purpose |
 |---|---|
 | `index.html` | The live page served by GitHub Pages. A copy of one design, so don't edit it directly. |
-| `designs/homepage.html` | General homepage (sites such as cold chain, data centres, EV charging, farms). |
+| `designs/homepage.html` | Homepage. On desktop the factory scene fills the first screen behind the headline; on phones it sits below it. The scene code is the same as in `designs/manufacturing.html`. The use-case pictures `img/case-*.webp` are stills from the earlier seven-site scene (see commit `3cd31ee`). |
 | `designs/manufacturing.html` | "Tamoz for Manufacturing" (press hall, compressed air, CNC, process water, ovens). |
 | `use-cases/belt-conveyors.html` | Use-case page "Tamoz for belt conveyors" (multi-drive belt conveyors in mining, aggregates, cement, ports, power and bulk terminals), linked from the homepage's use cases. Its animation replays one simulated test day. Served directly, not through `switch.sh`. |
 | `imprint.html`, `privacy.html` | Imprint (§ 5 DDG) and privacy policy. Hand-written, not processed by `seo.py`. Update the privacy policy before adding any new outside service. |
