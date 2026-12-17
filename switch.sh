@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: ./switch.sh homepage|manufacturing [--push]
+# Usage: ./switch.sh homepage [--push]
 # Copies designs/<name>.html to index.html (the live page on GitHub Pages).
 set -euo pipefail
 cd "$(dirname "$0")"
