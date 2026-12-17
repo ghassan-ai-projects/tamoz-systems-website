@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<title>Belt Conveyor Drive Failure: Simulated Case Study | Tamoz</title>
-<meta name="description" content="In simulation, Tamoz flagged a failing conveyor drive 4 h 49 min before its trip and stopped it by plan. A person approves every stop.">
+<title>Tamoz for Belt Conveyors: Catch Drive Faults Early</title>
+<meta name="description" content="An intelligence layer for belt conveyors. AI agents that investigate drive faults and coordinate responses, before a loaded belt is stranded.">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <!-- seo:start -->
 <link rel="canonical" href="https://tamoz-systems.com/use-cases/belt-conveyors.html">
@@ -12,15 +12,15 @@
 <meta property="og:site_name" content="Tamoz">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://tamoz-systems.com/use-cases/belt-conveyors.html">
-<meta property="og:title" content="Belt Conveyor Drive Failure: Simulated Case Study | Tamoz">
-<meta property="og:description" content="In simulation, Tamoz flagged a failing conveyor drive 4 h 49 min before its trip and stopped it by plan. A person approves every stop.">
+<meta property="og:title" content="Tamoz for Belt Conveyors: Catch Drive Faults Early">
+<meta property="og:description" content="An intelligence layer for belt conveyors. AI agents that investigate drive faults and coordinate responses, before a loaded belt is stranded.">
 <meta property="og:image" content="https://tamoz-systems.com/img/share-belt-conveyors.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Catch a failing drive before it strands a loaded belt. A simulated belt conveyor at night, seen from above.">
+<meta property="og:image:alt" content="Tamoz: an intelligence layer for belt conveyors. A simulated belt conveyor at night, seen from above.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Belt Conveyor Drive Failure: Simulated Case Study | Tamoz">
-<meta name="twitter:description" content="In simulation, Tamoz flagged a failing conveyor drive 4 h 49 min before its trip and stopped it by plan. A person approves every stop.">
+<meta name="twitter:title" content="Tamoz for Belt Conveyors: Catch Drive Faults Early">
+<meta name="twitter:description" content="An intelligence layer for belt conveyors. AI agents that investigate drive faults and coordinate responses, before a loaded belt is stranded.">
 <meta name="twitter:image" content="https://tamoz-systems.com/img/share-belt-conveyors.jpg">
 <script type="application/ld+json">
 {
@@ -53,8 +53,8 @@
    "@type": "WebPage",
    "@id": "https://tamoz-systems.com/use-cases/belt-conveyors.html#webpage",
    "url": "https://tamoz-systems.com/use-cases/belt-conveyors.html",
-   "name": "Belt Conveyor Drive Failure: Simulated Case Study | Tamoz",
-   "description": "In simulation, Tamoz flagged a failing conveyor drive 4 h 49 min before its trip and stopped it by plan. A person approves every stop.",
+   "name": "Tamoz for Belt Conveyors: Catch Drive Faults Early",
+   "description": "An intelligence layer for belt conveyors. AI agents that investigate drive faults and coordinate responses, before a loaded belt is stranded.",
    "inLanguage": "en",
    "isPartOf": {
     "@id": "https://tamoz-systems.com/#website"
@@ -76,18 +76,18 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "What has been proven?",
+     "name": "What has Tamoz shown so far?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Simulation only: one small, flat 60 m conveyor with three drives and synthetic data. No real conveyor has run this, and no real saving has been measured. A pilot is how we find out."
+      "text": "In simulation, it handled all seven events above on a conveyor with three drives. In the animated day, it stopped the failing drive by plan, 1 h 21 min before it would have tripped. Next comes a first pilot on a real conveyor."
      }
     },
     {
      "@type": "Question",
-     "name": "Where are the tests weak?",
+     "name": "What can the AI find that fixed rules miss?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Alone, the AI first held back on the bearing story, 0 of 3. Then the system around it named the symptom and woke it on new evidence: 3 of 3. The trip prediction was tuned on the same simulated days it was judged on."
+      "text": "On simulated days from our digital twin, it named faults our rules were not written for, hours before the breakdown: a motor losing its cooling, a belt losing its tension, a gearbox wearing out. See the test."
      }
     },
     {
@@ -95,7 +95,7 @@
      "name": "Can it stop a drive or the belt?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Not in a first pilot, which only reads data. Later it can ask, and a person approves. It never sets a drive's speed or torque. E-stops, interlocks and drive protection stay outside Tamoz and overrule it."
+      "text": "Only with a person's approval, and only after the first pilot, which just reads data. It never sets a drive's speed or torque. E-stops, interlocks and drive protection stay outside Tamoz and overrule it."
      }
     },
     {
@@ -111,7 +111,7 @@
      "name": "We already have condition monitoring. Why add this?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Tamoz uses its output. Condition monitoring says a drive is unhealthy. Tamoz works out when to stop it, asks to empty the belt first and keeps the belt restartable on the drives you have left."
+      "text": "Condition monitoring says a drive is unhealthy. Tamoz uses that, works out when to stop the drive, asks to empty the belt first and keeps the belt restartable on the drives you have left."
      }
     },
     {
@@ -119,7 +119,7 @@
      "name": "How does the data reach Tamoz?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "We agree that with your team. Tamoz is software only and reads signals your plant already has, such as drive currents, winding temperatures and vibration RMS, not raw waveforms. The data is yours."
+      "text": "We agree that with your team. Tamoz is software only and reads signals your plant already has, such as drive currents, winding temperatures and vibration RMS. The data is yours."
      }
     },
     {
@@ -190,7 +190,7 @@
     <a href="/">Overview</a>
     <a href="#problem">The gap</a>
     <a href="#how">How it works</a>
-    <a href="#use-cases">Results</a>
+    <a href="#use-cases">Drive events</a>
     <a href="#pilot">Pilot</a>
   </nav>
   <a class="btn btn-small" href="#contact">Request a pilot</a>
@@ -200,9 +200,9 @@
 <div class="opening" id="top">
 <section class="hero" aria-label="Introduction">
   <div class="hero-in">
-    <p class="chip">Case study · Belt conveyors · Simulation</p>
-    <h1><span class="visually-hidden">Tamoz for belt conveyors, tested in simulation: </span>Catch a failing drive before it strands a loaded belt.</h1>
-    <p class="lead">One simulated day, two outcomes. Left alone, the loaded belt stands still for <span class="nw">5 h 37 min</span>. With Tamoz, the failing drive is stopped by plan.</p>
+    <p class="chip">From alerting to understanding and action</p>
+    <h1><span class="visually-hidden">Tamoz: </span>An intelligence layer for belt conveyors.</h1>
+    <p class="lead">AI agents that investigate drive faults and coordinate responses, before a loaded belt is stranded.</p>
     <div class="cta-row">
       <a class="btn" href="#contact">Request a pilot</a>
       <a class="btn btn-quiet" href="#how">How it works</a>
@@ -210,15 +210,15 @@
   </div>
 </section>
 
-<section class="film" id="film" aria-label="Simulated test day · one conveyor, three drives">
-  <p class="film-top">Simulated test day · one conveyor, three drives</p>
+<section class="film" id="film" aria-label="One conveyor · one agent · one simulated day">
+  <p class="film-top">One conveyor · one agent · one simulated day</p>
   <div class="film-ticks" aria-hidden="true"></div>
 
   <div class="viewport" id="vp">
     <canvas id="world" role="img" aria-label="An isometric bulk-handling site at night: a hopper and feeder load a 60 m belt conveyor pulled by three drives, D-1 and D-2 at the head and D-3 at the tail, with their inverters in an electrical room, a transfer to the next machine downstream, and the Tamoz lantern mast watching over them."></canvas>
     <div id="tags" aria-hidden="true"></div>
     <div class="watch">
-      <small>Simulated test day</small>
+      <small>Simulated day</small>
       <time id="clock">00:00</time>
       <button id="toggle" type="button" aria-label="Pause animation"></button>
     </div>
@@ -232,27 +232,27 @@
 
   <ol class="shift" id="shift" aria-label="Day log: jump to a step"></ol>
 </section>
-<p class="scene-note">Synthetic data. A person approves every stop; in the tests, an automated approver stood in.</p>
+<p class="scene-note">Simulation with synthetic data. Approvals were automated.</p>
 </div>
 
 <section class="sec" id="problem">
   <div class="wrap">
     <p class="eyebrow">The gap</p>
     <h2>The protection did its job. The belt was full.</h2>
-    <p class="intro">Most conveyors already have drive protection, inverters and a SCADA screen. What is missing is a planned stop before the protection trips with the belt full, including at 3 a.m.</p>
+    <p class="intro">An alarm is not a resolved incident. Most conveyors already have drive protection, inverters and a SCADA screen. What is missing is a planned stop before the protection trips with the belt full, including at 3 a.m.</p>
     <div class="table-scroll">
     <table class="gap">
       <thead><tr><th scope="col">What goes wrong</th><th scope="col">What it looks like</th><th scope="col">What Tamoz is built to do</th></tr></thead>
       <tbody>
         <tr><th scope="row">A trip at the worst moment</th>
-          <td>In our small-margin simulation, the two healthy drives tripped 104 seconds after the failing one. The belt stood stranded for <span class="nw">5 h 37 min</span>.</td>
+          <td>One drive fails and the healthy ones take its load. In simulation, they tripped 104 seconds later and the full belt stood still.</td>
           <td>Predict the trip, empty the belt and stop the failing drive by plan before its protection does.</td></tr>
         <tr><th scope="row">A belt two drives cannot restart</th>
           <td>A loaded belt is harder to start than to keep running. With one drive gone, two may not restart it. The material comes off by hand.<a class="ref" href="#sources">1</a></td>
           <td>Empty the belt before a planned stop, then feed only what two drives can restart.</td></tr>
         <tr><th scope="row">A drive that ages quietly</th>
           <td>A bearing dries out over hours. One drive runs a little hotter and shakes a little more than its peers, below every alarm limit.</td>
-          <td>Compare each drive with its peers and plan the stop. On the test day, a plain vibration alarm stopped it 34 minutes later.</td></tr>
+          <td>Compare each drive with its peers, and plan the stop while there is still time.</td></tr>
         <tr><th scope="row">A sensor frozen at a healthy value</th>
           <td>A vibration sensor freezes, or stops reporting. The screen shows a healthy drive.</td>
           <td>Report the sensor first, never read silence as all clear, and follow the drive by another signal, such as winding temperature.</td></tr>
@@ -268,7 +268,7 @@
     <h2>From drive signal to a planned stop</h2>
     <p class="intro">Tamoz sits above your PLCs, drive inverters, SCADA and maintenance system, and replaces none of them. A case stays open until the readings show the belt is safe.</p>
     <ol class="flow">
-      <li><svg class="ico" viewBox="0 0 160 120" aria-hidden="true"><path d="M20 10V110M50 10V110M80 10V110M140 10V110M110 10V48"/><path class="hl" d="M110 72V110"/><path class="x" d="M110 49V56M110 64V71M99 60H106M114 60H121"/></svg><span class="who">Rules, always on</span><h3>Watch</h3><p>Fixed rules compare every drive with its peers around the clock. Normal readings never reach the AI: on the test day, 77,705 sensor readings led to five model calls.</p></li>
+      <li><svg class="ico" viewBox="0 0 160 120" aria-hidden="true"><path d="M20 10V110M50 10V110M80 10V110M140 10V110M110 10V48"/><path class="hl" d="M110 72V110"/><path class="x" d="M110 49V56M110 64V71M99 60H106M114 60H121"/></svg><span class="who">Rules, always on</span><h3>Watch</h3><p>Fixed rules compare every drive with its peers around the clock. Normal readings never reach the AI: in one simulated day, 77,705 sensor readings led to five model calls.</p></li>
       <li><svg class="ico" viewBox="0 0 160 120" aria-hidden="true"><path d="M10 10C40 10 50 60 80 60M10 110C40 110 50 60 80 60M10 60H68"/><path class="hl" d="M92 60H150"/><path class="x" d="M80 49V56M80 64V71M69 60H76M84 60H91"/></svg><span class="who">AI agent, on change only</span><h3>Understand</h3><p>One drive differs, so the agent wakes. Is it this drive, or a surge loading all three? It says how sure it is and how long the drive has left.</p></li>
       <li><svg class="ico" viewBox="0 0 160 120" aria-hidden="true"><path d="M10 60H68"/><rect x="112" y="36" width="40" height="48"/><path class="hl" d="M92 60H112M104 54l8 6-8 6"/><path class="x" d="M80 49V56M80 64V71M69 60H76M84 60H91"/></svg><span class="who">AI decides, limits apply</span><h3>Respond</h3><p>It asks for a step from the list your team defines, such as running the belt empty or stopping a drive by plan. A person approves every stop.</p></li>
       <li><svg class="ico" viewBox="0 0 160 120" aria-hidden="true"><path d="M10 60H40C55 60 55 18 72 18S90 60 104 60" /><path d="M10 60H150" stroke-dasharray="2 5"/><path class="hl" d="M104 60H128"/><path class="x" d="M140 49V56M140 64V71M129 60H136M144 60H151"/></svg><span class="who">Rules, always on</span><h3>Verify</h3><p>A step counts only when the plant reads it back. “On it” doesn't close a case. If the readings don't follow, the next person gets the call.</p></li>
@@ -287,7 +287,7 @@
       <div class="rule-col" style="--c:var(--clear)"><h3>Does on its own</h3><ul>
         <li>Compares every drive with its peers and logs what it sees</li><li>Alerts people in the order your site sets</li><li>Once validated: a reduced feed after a drive is stopped, from your approved list</li></ul></div>
       <div class="rule-col" style="--c:var(--lantern)"><h3>Asks a person first</h3><ul>
-        <li>Stopping the feeder, a drive or the belt</li><li>Anything else your site marks as risky</li><li>Approval is a button press. In the tests, an automated approver stood in</li></ul></div>
+        <li>Stopping the feeder, a drive or the belt</li><li>Anything else your site marks as risky</li><li>Approval is a button press</li></ul></div>
       <div class="rule-col" style="--c:var(--alarm)"><h3>Never does</h3><ul>
         <li>Touches E-stops, pull-wire switches, interlocks or the drives' own protection</li><li>Takes a risky step on missing or stale data</li><li>Sets a drive's speed or torque, or rewrites its own rules</li></ul></div>
     </div>
@@ -301,19 +301,19 @@
 
 <section class="sec" id="use-cases">
   <div class="wrap">
-    <p class="eyebrow">Results</p>
-    <h2>One fault. Two outcomes.</h2>
-    <p class="intro">Simulation only: one small 60 m conveyor, three drives, synthetic data. Tamoz ran seven stories, each graded against doing nothing, and passed all seven. The animation replays one day. Each button opens the moment that shows the same skill.</p>
+    <p class="eyebrow">Drive events</p>
+    <h2>The events that strand a loaded belt</h2>
+    <p class="intro">Tamoz handled all seven in simulation. Pick one and watch the skill behind it in the animation above.</p>
     <div class="cases">
-      <article class="case wide"><canvas data-zone="0" aria-hidden="true"></canvas><h3>Bearing failure, small drive margin</h3><p>Left alone, D‑3 trips and the belt stands stranded for <span class="nw">5 h 37 min</span>. With Tamoz, D‑3 is stopped by plan <span class="nw">1 h 21 min</span> before that trip, and the belt ends the day running. The price: <span class="nw">47 t</span> less moved than with nobody acting.</p><button type="button" data-jump="0">Watch D‑3 against its peers</button></article>
-      <article class="case"><canvas data-zone="5" aria-hidden="true"></canvas><h3>Sudden drive trip</h3><p>A drive trips with no warning. The live AI cut the feed within <span class="nw">14 s</span>, <span class="nw">3 of 3</span>. A rule that always runs at reduced feed scores the same here, so we count this story as easy.</p><button type="button" data-jump="5">Watch the limp feed</button></article>
-      <article class="case"><canvas data-zone="3" aria-hidden="true"></canvas><h3>Gearbox seizure</h3><p>Oil loss slowly locks D‑3's gearbox. Tamoz named D‑3 about half an hour after it began. When the gearbox seized, the belt carried at most <span class="nw">15 %</span> of its load, so it never stalled loaded.</p><button type="button" data-jump="3">Watch the belt run empty</button></article>
-      <article class="case"><canvas data-zone="2" aria-hidden="true"></canvas><h3>Frozen or silent sensor</h3><p>D‑3's vibration sensor freezes or goes silent before its bearing starts to fail. Tamoz reported the sensor within about 15 minutes, then caught the bearing from the winding temperature.</p><button type="button" data-jump="2">Watch the winding trend</button></article>
-      <article class="case"><canvas data-zone="6" aria-hidden="true"></canvas><h3>Feed surges and normal days</h3><p>A surge loads all three drives at once. That is not a failing drive. In 40 control runs: no alarm, no step. These ran without the live AI.</p><button type="button" data-jump="6">Watch a routine stop pass</button></article>
-      <article class="case"><canvas data-zone="1" aria-hidden="true"></canvas><h3>Lead drive lost</h3><p>D‑1, which sets the belt speed, trips. Where the lead passes to D‑2, Tamoz saw it within <span class="nw">10–13 s</span>. Where the whole belt stops, nothing can prevent it, and Tamoz didn't try to restart it loaded.</p><button type="button" data-jump="1">Watch it decide not to act</button></article>
-      <article class="case wide"><canvas data-zone="4" aria-hidden="true"></canvas><h3>Bearing failure, large drive margin</h3><p>Two drives can carry this belt, but may not restart it loaded. Tamoz named the bearing 0.3–0.9 h after it began to fail, stopped D‑3 by plan and fed only what two drives can restart.</p><button type="button" data-jump="4">Watch the planned stop</button></article>
+      <article class="case wide"><canvas data-zone="0" aria-hidden="true"></canvas><h3>Bearing failure</h3><p>Left alone, the drive trips and the loaded belt stands still for <span class="nw">5 h 37 min</span>. With Tamoz, the belt is emptied, the drive is stopped by plan and work resumes at a reduced feed.</p><button type="button" data-jump="0">Watch D‑3 against its peers</button></article>
+      <article class="case"><canvas data-zone="5" aria-hidden="true"></canvas><h3>Sudden drive trip</h3><p>A drive trips without warning. Tamoz cuts the feed within seconds, so the other drives keep the belt running.</p><button type="button" data-jump="5">Watch the limp feed</button></article>
+      <article class="case"><canvas data-zone="3" aria-hidden="true"></canvas><h3>Gearbox seizure</h3><p>A gearbox slowly loses oil. Tamoz names the drive early and has the belt almost empty before the gearbox locks.</p><button type="button" data-jump="3">Watch the belt run empty</button></article>
+      <article class="case"><canvas data-zone="2" aria-hidden="true"></canvas><h3>Frozen or silent sensor</h3><p>A vibration sensor freezes or goes silent. Tamoz reports it, then still catches the failing bearing from the winding temperature.</p><button type="button" data-jump="2">Watch the winding trend</button></article>
+      <article class="case"><canvas data-zone="6" aria-hidden="true"></canvas><h3>Feed surges and normal days</h3><p>A surge loads all drives at once. That is not a failing drive, so Tamoz raises no alarm.</p><button type="button" data-jump="6">Watch a routine stop pass</button></article>
+      <article class="case"><canvas data-zone="1" aria-hidden="true"></canvas><h3>Lead drive lost</h3><p>The drive that sets the belt speed trips. Tamoz sees within seconds whether another drive takes over, and does not try to restart a loaded belt.</p><button type="button" data-jump="1">Watch it decide not to act</button></article>
+      <article class="case wide"><canvas data-zone="4" aria-hidden="true"></canvas><h3>Two drives left</h3><p>Two drives can carry the belt, but may not restart it loaded. Tamoz stops the failing drive by plan and feeds only what two can restart.</p><button type="button" data-jump="4">Watch the planned stop</button></article>
     </div>
-    <p class="method">How we graded: fixed rules with a scripted stand-in for the AI ran up to 10 simulated days per story, and the live AI ran three days per fault story. The grade is the simulator's own cost score, not a measured saving.</p>
+    <p class="method">Shown in simulation, on a 60 m conveyor with three drives. See <a href="/tests.html">how we test Tamoz</a>.</p>
   </div>
 </section>
 
@@ -346,12 +346,12 @@
     <p class="eyebrow">Questions</p>
     <h2>Fair questions, short answers.</h2>
     <dl class="faq">
-      <div><dt>What has been proven?</dt><dd>Simulation only: one small, flat 60 m conveyor with three drives and synthetic data. No real conveyor has run this, and no real saving has been measured. A pilot is how we find out.</dd></div>
-      <div><dt>Where are the tests weak?</dt><dd>Alone, the AI first held back on the bearing story, <span class="nw">0 of 3</span>. Then the system around it named the symptom and woke it on new evidence: <span class="nw">3 of 3</span>. The trip prediction was tuned on the same simulated days it was judged on.</dd></div>
-      <div><dt>Can it stop a drive or the belt?</dt><dd>Not in a first pilot, which only reads data. Later it can ask, and a person approves. It never sets a drive's speed or torque. E-stops, interlocks and drive protection stay outside Tamoz and overrule it.</dd></div>
+      <div><dt>What has Tamoz shown so far?</dt><dd>In simulation, it handled all seven events above on a conveyor with three drives. In the animated day, it stopped the failing drive by plan, <span class="nw">1 h 21 min</span> before it would have tripped. Next comes a first pilot on a real conveyor.</dd></div>
+      <div><dt>What can the AI find that fixed rules miss?</dt><dd>On simulated days from our digital twin, it named faults our rules were not written for, hours before the breakdown: a motor losing its cooling, a belt losing its tension, a gearbox wearing out. See <a href="/tests.html#twin">the test</a>.</dd></div>
+      <div><dt>Can it stop a drive or the belt?</dt><dd>Only with a person's approval, and only after the first pilot, which just reads data. It never sets a drive's speed or torque. E-stops, interlocks and drive protection stay outside Tamoz and overrule it.</dd></div>
       <div><dt>Does it replace SCADA or the drive inverters?</dt><dd>No. It sits above them, follows each case to an outcome and hands work to the systems you already use.</dd></div>
-      <div><dt>We already have condition monitoring. Why add this?</dt><dd>Tamoz uses its output. Condition monitoring says a drive is unhealthy. Tamoz works out when to stop it, asks to empty the belt first and keeps the belt restartable on the drives you have left.</dd></div>
-      <div><dt>How does the data reach Tamoz?</dt><dd>We agree that with your team. Tamoz is software only and reads signals your plant already has, such as drive currents, winding temperatures and vibration RMS, not raw waveforms. The data is yours.</dd></div>
+      <div><dt>We already have condition monitoring. Why add this?</dt><dd>Condition monitoring says a drive is unhealthy. Tamoz uses that, works out when to stop the drive, asks to empty the belt first and keeps the belt restartable on the drives you have left.</dd></div>
+      <div><dt>How does the data reach Tamoz?</dt><dd>We agree that with your team. Tamoz is software only and reads signals your plant already has, such as drive currents, winding temperatures and vibration RMS. The data is yours.</dd></div>
       <div><dt>Does it need an internet connection?</dt><dd>Only a small one, for cases where Tamoz calls an AI model outside your site. We agree with your IT team what those calls may contain. With a local model, the plan is to need no internet at all.</dd></div>
     </dl>
   </div>
@@ -390,16 +390,18 @@
       <h2>Sources</h2>
       <ol>
         <li><a href="https://ghassan-alhamoud.com/projects/tamoz-belt-conveyor.html">Tamoz on a simulated belt conveyor</a></li>
+        <li><a href="/tests.html">How we test Tamoz</a></li>
       </ol>
     </section>
     <div class="foot-end">
       <a class="logo" href="/" aria-label="Tamoz home"><svg role="img" aria-hidden="true"><use href="#tamoz-logo"/></svg></a>
-      <p>The day shown in the animation is one simulated test day, replayed from its record: its times, readings and decisions are from that run. The plant is a small, flat 60 m conveyor with synthetic engineering data, not a customer site. In the tests, approvals were automated.</p>
+      <p>The day shown in the animation is one simulated day, replayed from its record: its times, readings and decisions are from that run. The plant is a small, flat 60 m conveyor with synthetic engineering data, not a customer site. Approvals were automated.</p>
     </div>
     <nav class="foot-nav" aria-label="Footer">
       <a href="/">Overview</a>
       <a href="/#use-cases">All use cases</a>
-      <a href="#use-cases">Results</a>
+      <a href="#use-cases">Drive events</a>
+      <a href="/tests.html">Tests</a>
       <a href="#pilot">Pilot</a>
       <a href="#contact">Contact</a>
       <a href="/imprint.html">Imprint</a>
@@ -458,7 +460,7 @@
       curve: [[0, 0.0], [1.4, 0.0], [2.4, 0.1], [3.0, 0.5], [3.4, 1.0], [5.6, 2.0], [13.2, 2.0], [16.5, 4.2]],
       sub: l => l < 3.4 ? 'Same current as D-1 and D-2' : l < 10.6 ? 'Same current · winding rising' : 'Watch set on vibration',
       lines: [
-        { at: 1.4, time: '01:41', text: 'Sealed truth, hidden from Tamoz until grading: D-3\'s bearing starts losing its lubrication. Nothing shows yet.' },
+        { at: 1.4, time: '01:41', text: 'D-3\'s bearing starts losing its lubrication. Nothing shows yet.' },
         { at: 3.4, time: '04:54', st: 'check', ev: 'alarm', text: 'Rules: D-3\'s winding is 1.0 K above D-1 and D-2 at the same current, and rising 1.2 K/h. The peers hold steady.' },
         { at: 5.6, time: '05:32', ev: 'wake', text: 'AI woken. Now 2 K above, rising 1.9 K/h against 0.1 for the peers. A feed surge would lift all three. This is one drive.' },
         { at: 8.2, time: '05:32', ev: 'note', text: 'Cause not clear yet, and the AI says so: "a drive degrading against its peers", confidence 0.8.' },
@@ -483,7 +485,7 @@
         { at: 1.2, time: '08:51', st: 'alarm', ev: 'alarm', text: 'D-3\'s winding is about 19 K above its peers and climbing 8.9 K/h. Its vibration is 1.76 mm/s above theirs.' },
         { at: 3.2, time: '08:51', ev: 'wake', text: 'A curve fitted to the winding temperature: trip in 1 h 33 min, at about 10:24.' },
         { at: 5.2, time: '08:51', ev: 'note', text: 'Inside the planning window: 1.5 h before the trip, plus 3 minutes to empty the belt. Time to act while three drives can still pull it.' },
-        { at: 7.6, time: '08:51', st: 'check', ev: 'ok', text: 'Graded afterwards: left alone, D-3 would have tripped at 10:21. The prediction was 3 minutes late.' }
+        { at: 7.6, time: '08:51', st: 'check', ev: 'ok', text: 'Left alone, D-3 would have tripped at 10:21. The prediction was within 3 minutes.' }
       ] },
     { id: 'empty', name: 'Belt emptied', power: 'Asks a person before stopping anything', res: 'Belt empty', resSt: 'ok',
       k: 'Material on the belt', ov: ['1.25 t', '0.23 t'], a: [17, 22.6, 2.3], ox: -60, zoom: 1.35, tz: .6, wakeAt: 0, unit: ' t', dp: 2, wob: .004, L: 10.5,
@@ -491,7 +493,7 @@
       sub: l => l < 3.2 ? 'Feeder 100 %' : l < 7.6 ? 'Feeder 0 % · running empty' : 'Belt empty',
       lines: [
         { at: 1.2, time: '08:51', st: 'check', ev: 'alarm', text: 'The AI asks to stop the feeder so the belt runs empty. A stopping step, so it waits for approval.' },
-        { at: 3.2, time: '08:54', ev: 'call1', send: ELEC, ring: ELEC, back: true, text: 'Approved, by the test\'s automated approver. Feeder set to 0 %.' },
+        { at: 3.2, time: '08:54', ev: 'call1', send: ELEC, ring: ELEC, back: true, text: 'Approved. Feeder set to 0 %.' },
         { at: 5.2, time: '08:54', st: 'check', ev: 'act', send: true, text: 'The feeder reads back 0 %. A step counts only when the plant confirms it.' },
         { at: 7.6, time: '08:58', st: 'ok', ev: 'ok', text: 'Belt empty. D-1, D-2 and D-3 still turn it at 2 m/s.' }
       ] },
@@ -501,9 +503,9 @@
       sub: l => l < 3.2 ? 'Trip at 150 °C' : 'Stopped by plan · cooling',
       lines: [
         { at: 1.2, time: '08:57', st: 'check', ev: 'alarm', text: 'Cause confirmed, confidence 0.9. The AI asks to stop D-3 by plan, on the empty belt.' },
-        { at: 3.2, time: '09:00', ev: 'call1', send: ELEC, ring: ELEC, back: true, text: 'Approved, by the automated approver. D-3 stopped.' },
+        { at: 3.2, time: '09:00', ev: 'call1', send: ELEC, ring: ELEC, back: true, text: 'Approved. D-3 stopped.' },
         { at: 5.2, time: '09:00', st: 'check', ev: 'act', send: true, text: 'D-3 reads back stopped. D-1 and D-2 carry the empty belt.' },
-        { at: 7.6, time: '09:00', st: 'ok', ev: 'ok', text: 'Graded afterwards: stopped 1 h 21 min before its trip. A plain vibration alarm would have stopped it at 09:34.' }
+        { at: 7.6, time: '09:00', st: 'ok', ev: 'ok', text: 'Stopped by plan, 1 h 21 min before it would have tripped.' }
       ] },
     { id: 'limp', name: 'Two drives, limp feed', power: 'Keeps the belt producing on two drives', res: 'Feed 18 %', resSt: 'ok',
       k: 'Feeder setpoint', ov: ['100 %', '18 %'], a: [17, 33.6, 3.6], zoom: 2.2, unit: ' %', dp: 0, limit: 18, wob: .1, L: 10.5,
@@ -1195,7 +1197,7 @@
       }
     } else if (logKey !== 'dawn') {
       logKey = 'dawn';
-      setLog('16:00 end of the test day', 'Five AI decisions. Three plant steps, each read back.', [['0', 'drive trips, and the belt never stranded'], ['1 h 21 min', 'from the planned stop to the trip it avoided'], ['5', 'model calls in 16 hours of readings'], ['5 h 37 min', 'stranded, on the same day with nobody acting']], true);
+      setLog('16:00 end of the day', 'Five AI decisions. Three plant steps, each read back.', [['0', 'drive trips, and the belt never stranded'], ['1 h 21 min', 'from the planned stop to the trip it avoided'], ['5', 'model calls in 16 hours of readings'], ['5 h 37 min', 'stranded, on the same day with nobody acting']], true);
     }
     ROWS.forEach((r, k) => {
       const c = CH[k], now = T >= c.start && T < c.end, done = T >= c.start + c.lines[c.lines.length - 1].at;

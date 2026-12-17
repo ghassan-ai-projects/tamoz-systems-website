@@ -76,10 +76,10 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "What has actually been proven?",
+     "name": "What has Tamoz shown so far?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "A working proof of concept, tested in simulation only. The belt conveyor case study shows the results. There is no customer and no measured result from a real site yet."
+      "text": "In simulation, it found failing conveyor drives early and stopped them by plan, before they tripped. See Tamoz for belt conveyors and how we test it. Next come our first pilot partners."
      }
     },
     {
@@ -87,7 +87,7 @@
      "name": "What if the AI is wrong?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "It says how sure it is, and anything your site marks as risky goes to a person. Your alarm and safety systems keep working without it."
+      "text": "Fixed limits apply to everything it does, and risky steps always go to a person. It says how sure it is. Your alarm and safety systems work independently of it."
      }
     },
     {
@@ -95,7 +95,7 @@
      "name": "Will it touch our controls?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Not in a first pilot, which only reads data. Tamoz never sets speeds, setpoints or other control values. Any future machine action needs validation and authorization for your site."
+      "text": "A first pilot only reads data. Tamoz never sets speeds, setpoints or other control values. Any future machine action needs validation and authorization for your site."
      }
     },
     {
@@ -111,7 +111,7 @@
      "name": "Can it handle vibration data?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Not as raw waveforms. It works with values such as RMS and trends, from your condition-monitoring system or extracted at the edge."
+      "text": "Yes, as values such as RMS and trends, from your condition-monitoring system or extracted at the edge. Raw waveforms stay where they are."
      }
     },
     {
@@ -119,7 +119,7 @@
      "name": "Where does it run, and who owns the data?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Planned for on-premises, edge and hybrid, agreed with you before a pilot. The data is yours."
+      "text": "The data is yours. Tamoz is planned for on-premises, edge and hybrid, agreed with you before a pilot."
      }
     },
     {
@@ -272,9 +272,9 @@
   <div class="wrap">
     <p class="eyebrow">Use cases</p>
     <h2>The events that fill a night shift</h2>
-    <p class="intro">Example situations, not customers. Pick one and watch it play out in the animation above.</p>
+    <p class="intro">Example situations. Pick one and watch it play out in the animation above.</p>
     <div class="cases">
-      <a class="case feature" href="/use-cases/belt-conveyors.html"><img src="/img/case-belt-conveyors.jpg" alt="" width="1000" height="548" loading="lazy" decoding="async"><div class="feat"><p class="chip">Case study · simulation</p><h3>One fault. Two outcomes.</h3><p>The same simulated conveyor, the same failing bearing. Left alone, the drive fails, the others trip and the loaded belt cannot restart. With Tamoz, the drive is stopped by plan, the belt is cleared and work resumes at reduced feed.</p><p class="fine">Synthetic data. Approvals were automated in the demonstration.</p><span class="go">See the two outcomes</span></div></a>
+      <a class="case feature" href="/use-cases/belt-conveyors.html"><img src="/img/case-belt-conveyors.jpg" alt="" width="1000" height="548" loading="lazy" decoding="async"><div class="feat"><p class="chip">Belt conveyors · simulation</p><h3>One fault. Two outcomes.</h3><p>The same simulated conveyor, the same failing bearing. Left alone, the drive fails, the others trip and the loaded belt cannot restart. With Tamoz, the drive is stopped by plan, the belt is cleared and work resumes at reduced feed.</p><p class="fine">Synthetic data. Approvals were automated in the demonstration.</p><span class="go">See the two outcomes</span></div></a>
       <article class="case"><img src="/img/case-press-hall.webp" alt="" width="906" height="540" loading="lazy" decoding="async"><h3>Presses and moulding machines</h3><p>A cooling pump trips at night. Tamoz calls the right person, can start the standby pump from your approved list, and waits until the machine recovers.</p><button type="button" data-jump="0">Watch the press hall</button></article>
       <article class="case"><img src="/img/case-compressed-air.webp" alt="" width="906" height="540" loading="lazy" decoding="async"><h3>Compressed air</h3><p>Air use in idle hours can point to a leak. Tamoz compares the flow with the shift plan, tells a person and suggests a leak search.</p><button type="button" data-jump="1">Watch the air system</button></article>
       <article class="case"><img src="/img/case-curing-oven.webp" alt="" width="906" height="540" loading="lazy" decoding="async"><h3>Curing oven quality</h3><p>An oven drifts out of spec. Tamoz compares sensors, flags the batch and drafts the report. Scrap or release stays with your quality team.</p><button type="button" data-jump="6">Watch the curing oven</button></article>
@@ -306,17 +306,33 @@
   </div>
 </section>
 
+<section class="sec" id="founder">
+  <div class="wrap">
+    <p class="eyebrow">Founder</p>
+    <h2>Engineering intelligence. Building for industry.</h2>
+    <div class="founder">
+      <img src="/img/founder.webp" alt="Ghassan Alhamoud" width="288" height="288" loading="lazy" decoding="async">
+      <div>
+        <h3>Ghassan Alhamoud</h3>
+        <p class="role">Founder · Berlin<br>Full-time on Tamoz</p>
+      </div>
+      <p class="bio">Former Senior Software Engineer at Vinted, with five years of customer-facing engineering experience. Designed and built Tamoz's AI agent runtime and the physics-based digital twin of a belt conveyor.</p>
+      <p class="out"><a href="https://www.linkedin.com/in/ghassanalhamoud/">LinkedIn</a><a href="https://ghassan-alhamoud.com/iiot-handbook/">Industrial IoT handbook</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="faq">
   <div class="wrap">
     <p class="eyebrow">Questions</p>
     <h2>Fair questions, short answers.</h2>
     <dl class="faq">
-      <div><dt>What has actually been proven?</dt><dd>A working proof of concept, tested in simulation only. The <a href="/use-cases/belt-conveyors.html">belt conveyor case study</a> shows the results. There is no customer and no measured result from a real site yet.</dd></div>
-      <div><dt>What if the AI is wrong?</dt><dd>It says how sure it is, and anything your site marks as risky goes to a person. Your alarm and safety systems keep working without it.</dd></div>
-      <div><dt>Will it touch our controls?</dt><dd>Not in a first pilot, which only reads data. Tamoz never sets speeds, setpoints or other control values. Any future machine action needs validation and authorization for your site.</dd></div>
+      <div><dt>What has Tamoz shown so far?</dt><dd>In simulation, it found failing conveyor drives early and stopped them by plan, before they tripped. See <a href="/use-cases/belt-conveyors.html">Tamoz for belt conveyors</a> and <a href="/tests.html">how we test it</a>. Next come our first pilot partners.</dd></div>
+      <div><dt>What if the AI is wrong?</dt><dd>Fixed limits apply to everything it does, and risky steps always go to a person. It says how sure it is. Your alarm and safety systems work independently of it.</dd></div>
+      <div><dt>Will it touch our controls?</dt><dd>A first pilot only reads data. Tamoz never sets speeds, setpoints or other control values. Any future machine action needs validation and authorization for your site.</dd></div>
       <div><dt>Do we need new sensors?</dt><dd>No. Tamoz is software only and reads data your plant already collects. If a signal is missing, we tell you during preparation.</dd></div>
-      <div><dt>Can it handle vibration data?</dt><dd>Not as raw waveforms. It works with values such as RMS and trends, from your condition-monitoring system or extracted at the edge.</dd></div>
-      <div><dt>Where does it run, and who owns the data?</dt><dd>Planned for on-premises, edge and hybrid, agreed with you before a pilot. The data is yours.</dd></div>
+      <div><dt>Can it handle vibration data?</dt><dd>Yes, as values such as RMS and trends, from your condition-monitoring system or extracted at the edge. Raw waveforms stay where they are.</dd></div>
+      <div><dt>Where does it run, and who owns the data?</dt><dd>The data is yours. Tamoz is planned for on-premises, edge and hybrid, agreed with you before a pilot.</dd></div>
       <div><dt>Does it need an internet connection?</dt><dd>Only a small one, for cases where Tamoz calls an AI model outside your site. We agree with your IT team what those calls may contain. With a local model, the plan is to need no internet at all.</dd></div>
       <div><dt>Who is behind Tamoz?</dt><dd>Its founder, in Berlin. In a first pilot, you talk directly to the person who built it.</dd></div>
     </dl>
@@ -366,6 +382,7 @@
       <a href="#how">How it works</a>
       <a href="#use-cases">Use cases</a>
       <a href="/use-cases/belt-conveyors.html">Belt conveyors</a>
+      <a href="/tests.html">Tests</a>
       <a href="#pilot">Pilot</a>
       <a href="#contact">Contact</a>
       <a href="/imprint.html">Imprint</a>

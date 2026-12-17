@@ -10,7 +10,8 @@
 - Safety limits: AI reasons, engineering rules govern. Read-only first: a first pilot reads data and changes nothing. Existing safety systems stay independent. Any future machine action requires site-specific validation and authorization. Tamoz never sets speeds, setpoints or other control values, never takes a risky action on missing or stale data, and never replaces required alarm or safety systems. Risky actions need a person to approve by pressing a button.
 - Deployment: software on top of existing monitoring and control systems. Planned for on-premises, edge and hybrid; the setup is agreed before a pilot. A small internet connection is needed for cases where Tamoz calls an AI model outside the site; with a local model, the plan is to need none.
 - Data: the customer owns the data.
-- Use cases: belt conveyors (case study in simulation), presses and moulding machines, compressed air, curing oven quality.
+- Founder: Ghassan Alhamoud, Berlin, full-time on Tamoz.
+- Use cases: belt conveyors (shown in simulation), presses and moulding machines, compressed air, curing oven quality.
 - Pilot: prepare (up to 4 weeks: site visit, call list, the subsystem is modelled and its faults rehearsed in simulation; no hardware is installed) → watch (about 6 weeks: read-only evaluation, no alerts, a weekly look at what Tamoz would have said) → respond (3 months or more: real alerts beside the existing alarm) → act (future authorized machine actions, not part of the first pilot).
 - What a pilot measures: time to understand, time to coordinate a response, time to confirmed recovery. No results from a real site exist yet.
 
@@ -18,3 +19,4 @@
 
 - [Homepage](https://tamoz-systems.com/): the problem, how it works, safety limits, use cases, pilot, FAQ, pilot request.
 - [Belt conveyors](https://tamoz-systems.com/use-cases/belt-conveyors.html): use case for multi-drive belt conveyors. Tamoz compares each drive with its peers, predicts when a failing drive will trip, empties the belt and asks a person to stop that drive by plan. Results so far are from simulation only (a 60 m conveyor with three drives), not a customer site.
+- [Tests](https://tamoz-systems.com/tests.html): how Tamoz is tested. Four experiments: a simulated belt conveyor (handled all seven events), a more detailed digital twin (the AI named faults that fixed rules missed), a simulated pump station (verified repairs became a rule that a person approves), and a small test board (real hardware, bench test). The next step is a first pilot on a real plant.

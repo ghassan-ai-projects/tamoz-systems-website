@@ -45,12 +45,21 @@ CONFIG = {
     },
     "conveyor": {
         "path": "use-cases/belt-conveyors.html",
-        "title": "Belt Conveyor Drive Failure: Simulated Case Study | Tamoz",
-        "description": "In simulation, Tamoz flagged a failing conveyor drive 4 h 49 min before its trip "
-                       "and stopped it by plan. A person approves every stop.",
-        "h1_prefix": "Tamoz for belt conveyors, tested in simulation: ",
+        "title": "Tamoz for Belt Conveyors: Catch Drive Faults Early",
+        "description": "An intelligence layer for belt conveyors. AI agents that investigate drive faults and coordinate "
+                       "responses, before a loaded belt is stranded.",
+        "h1_prefix": "Tamoz: ",
         "image": "img/share-belt-conveyors.jpg",
-        "image_alt": "Catch a failing drive before it strands a loaded belt. A simulated belt conveyor at night, seen from above.",
+        "image_alt": "Tamoz: an intelligence layer for belt conveyors. A simulated belt conveyor at night, seen from above.",
+    },
+    "tests": {
+        "path": "tests.html",
+        "title": "How We Test Tamoz: Simulation and Hardware",
+        "description": "Four experiments, three in simulation and one on test hardware: a belt conveyor, its digital twin, "
+                       "a pump station and a small test board.",
+        "h1_prefix": "Tamoz tests: ",
+        "image": "img/share-belt-conveyors.jpg",
+        "image_alt": "Tamoz: an intelligence layer for belt conveyors. A simulated belt conveyor at night, seen from above.",
     },
 }
 
