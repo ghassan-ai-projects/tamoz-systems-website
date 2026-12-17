@@ -1213,7 +1213,7 @@
       const st = (done ? 'done ' : '') + (now ? 'now' : '');
       if (st !== r.state) {
         r.li.className = st; r.state = st;
-        if (now) { r.btn.setAttribute('aria-current', 'step'); if (phone) { const box = r.li.offsetLeft - 16; shiftEl.scrollTo({ left: box, behavior: reduce ? 'auto' : 'smooth' }); } } else r.btn.removeAttribute('aria-current');
+        if (now) { r.btn.setAttribute('aria-current', 'step'); if (phone) shiftEl.scrollLeft = r.li.offsetLeft - 16; } else r.btn.removeAttribute('aria-current');
       }
       if (now) r.btn.style.setProperty('--p', clamp(localOf(k) / c.L).toFixed(3));
       else if (r.btn.style.getPropertyValue('--p') !== '0') r.btn.style.setProperty('--p', '0');
@@ -1313,7 +1313,8 @@
   document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
     if (!reduce) { playing = true; paintToggle(); }
     seek(+b.dataset.jump);
-    document.getElementById('top').scrollIntoView();
+    // after the step strip has moved: in Safari its scroll would cancel this one
+    setTimeout(() => document.getElementById(phone ? 'film' : 'top').scrollIntoView(), 80);
   }));
 
   /* pilot form: Formspree via fetch, no third-party script. Without JS the form posts directly. */
