@@ -39,7 +39,7 @@ CONFIG = {
         "title": "Tamoz – AI Operator for IoT Sensors and Equipment Alarms",
         "description": "Tamoz watches your sensor data around the clock, works out what each alarm means, "
                        "acts within fixed limits and asks a person before anything risky.",
-        "h1_prefix": "Tamoz, the AI operator for IoT equipment alarms: ",
+        "h1_prefix": "Tamoz: ",
     },
     "manufacturing": {
         "theme": "#0a1224",  # still the old dark look
