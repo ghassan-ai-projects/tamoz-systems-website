@@ -54,7 +54,7 @@ Then open <http://127.0.0.1:8765/> for the live page, `/designs/<name>.html` for
 
 - The pilot request form posts to Formspree (`https://formspree.io/f/mjywbebj`) with `fetch`, and without JS it posts directly. Submissions go to the inbox set in the Formspree dashboard. The privacy policy relies on Formspree's data processing agreement (Art. 28 GDPR), which has to be accepted in the Formspree account.
 - The designs are separate copies, so a change that should apply to all of them has to be made in each file.
-- `use-cases/belt-conveyors.html` source 4 points at `WEBSITE.md` on the streams-simulator `belt-m4-evidence` branch, which returns 404 publicly (checked 2026-11-30). Point it at a public URL once that repo or PR #60 is public.
+- The test numbers on `use-cases/belt-conveyors.html` have no public source: the Streams Simulator document (`WEBSITE.md`, branch `belt-m4-evidence`) returns 404 (checked 2026-12-17), so its link was removed. Add it back once it is public.
 
 ## Related
 
