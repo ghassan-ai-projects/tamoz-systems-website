@@ -50,10 +50,10 @@ CONFIG = {
     },
     "conveyor": {
         "path": "use-cases/belt-conveyors.html",
-        "title": "Tamoz for Belt Conveyors – AI Operator for Conveyor Drives",
-        "description": "Tamoz compares each conveyor drive with its peers, predicts when a failing drive "
-                       "will trip, and asks a person to stop it by plan before the belt strands.",
-        "h1_prefix": "Tamoz for belt conveyors, the AI operator for multi-drive conveyors: ",
+        "title": "Belt Conveyor Drive Failure: Simulated Case Study | Tamoz",
+        "description": "In simulation, Tamoz flagged a failing conveyor drive 4 h 49 min before its trip "
+                       "and stopped it by plan. A person approves every stop.",
+        "h1_prefix": "Tamoz for belt conveyors, tested in simulation: ",
     },
 }
 
