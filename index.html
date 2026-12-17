@@ -76,10 +76,26 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "Does Tamoz replace our alarm system?",
+     "name": "What has actually been proven?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Your required alarm and safety systems stay primary. Tamoz adds a layer that follows each case through to the outcome."
+      "text": "A working proof of concept, tested in simulation only. The belt conveyor case study shows the results. There is no customer and no measured result from a real site yet."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if the AI is wrong?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It says how sure it is, and anything your site marks as risky goes to a person. Your alarm and safety systems keep working without it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will it touch our controls?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not in a first pilot, which only reads data. Tamoz never sets speeds, setpoints or other control values. Any future machine action needs validation and authorization for your site."
      }
     },
     {
@@ -87,39 +103,39 @@
      "name": "Do we need new sensors?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Often only a few. Tamoz reads what you already have and can add low-cost retrofits where needed, such as current clamps that prove a fan is really running."
+      "text": "No. Tamoz is software only and reads data your plant already collects. If a signal is missing, we tell you during preparation."
      }
     },
     {
      "@type": "Question",
-     "name": "Where does it run?",
+     "name": "Can it handle vibration data?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Planned for on-premises, edge and hybrid. We agree on the setup with you before a pilot."
+      "text": "Not as raw waveforms. It works with values such as RMS and trends, from your condition-monitoring system or extracted at the edge."
      }
     },
     {
      "@type": "Question",
-     "name": "Can the AI change our setpoints?",
+     "name": "Where does it run, and who owns the data?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. It chooses from actions you've approved. Fixed rules and device firmware control how far each action goes."
+      "text": "Planned for on-premises, edge and hybrid, agreed with you before a pilot. The data is yours."
      }
     },
     {
      "@type": "Question",
-     "name": "Can it handle vibration or other high-frequency signals?",
+     "name": "Does it need an internet connection?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Not as raw waveforms. It works with values such as RMS and trends, so high-frequency data needs extraction at the edge or an existing condition-monitoring system upstream."
+      "text": "Only a small one, for cases where Tamoz calls an AI model outside your site. We agree with your IT team what those calls may contain. With a local model, the plan is to need no internet at all."
      }
     },
     {
      "@type": "Question",
-     "name": "Who owns the data?",
+     "name": "Who is behind Tamoz?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "You do."
+      "text": "Its founder, in Berlin. In a first pilot, you talk directly to the person who built it."
      }
     }
    ]
@@ -291,14 +307,16 @@
 <section class="sec" id="faq">
   <div class="wrap">
     <p class="eyebrow">Questions</p>
-    <h2>What operators ask first</h2>
+    <h2>Fair questions, short answers.</h2>
     <dl class="faq">
-      <div><dt>Does Tamoz replace our alarm system?</dt><dd>No. Your required alarm and safety systems stay primary. Tamoz adds a layer that follows each case through to the outcome.</dd></div>
-      <div><dt>Do we need new sensors?</dt><dd>Often only a few. Tamoz reads what you already have and can add low-cost retrofits where needed, such as current clamps that prove a fan is really running.</dd></div>
-      <div><dt>Where does it run?</dt><dd>Planned for on-premises, edge and hybrid. We agree on the setup with you before a pilot.</dd></div>
-      <div><dt>Can the AI change our setpoints?</dt><dd>No. It chooses from actions you've approved. Fixed rules and device firmware control how far each action goes.</dd></div>
-      <div><dt>Can it handle vibration or other high-frequency signals?</dt><dd>Not as raw waveforms. It works with values such as RMS and trends, so high-frequency data needs extraction at the edge or an existing condition-monitoring system upstream.</dd></div>
-      <div><dt>Who owns the data?</dt><dd>You do.</dd></div>
+      <div><dt>What has actually been proven?</dt><dd>A working proof of concept, tested in simulation only. The <a href="/use-cases/belt-conveyors.html">belt conveyor case study</a> shows the results. There is no customer and no measured result from a real site yet.</dd></div>
+      <div><dt>What if the AI is wrong?</dt><dd>It says how sure it is, and anything your site marks as risky goes to a person. Your alarm and safety systems keep working without it.</dd></div>
+      <div><dt>Will it touch our controls?</dt><dd>Not in a first pilot, which only reads data. Tamoz never sets speeds, setpoints or other control values. Any future machine action needs validation and authorization for your site.</dd></div>
+      <div><dt>Do we need new sensors?</dt><dd>No. Tamoz is software only and reads data your plant already collects. If a signal is missing, we tell you during preparation.</dd></div>
+      <div><dt>Can it handle vibration data?</dt><dd>Not as raw waveforms. It works with values such as RMS and trends, from your condition-monitoring system or extracted at the edge.</dd></div>
+      <div><dt>Where does it run, and who owns the data?</dt><dd>Planned for on-premises, edge and hybrid, agreed with you before a pilot. The data is yours.</dd></div>
+      <div><dt>Does it need an internet connection?</dt><dd>Only a small one, for cases where Tamoz calls an AI model outside your site. We agree with your IT team what those calls may contain. With a local model, the plan is to need no internet at all.</dd></div>
+      <div><dt>Who is behind Tamoz?</dt><dd>Its founder, in Berlin. In a first pilot, you talk directly to the person who built it.</dd></div>
     </dl>
   </div>
 </section>
