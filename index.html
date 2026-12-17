@@ -95,7 +95,7 @@
      "name": "Where does it run?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Off-site, on power and a network separate from your site. That's how a site that goes silent becomes a warning rather than a blind spot."
+      "text": "Planned for on-premises, edge and hybrid. We agree on the setup with you before a pilot."
      }
     },
     {
@@ -232,19 +232,19 @@
 <section class="sec" id="limits">
   <div class="wrap">
     <p class="eyebrow">Safety limits</p>
-    <h2>The AI decides what. Fixed rules decide how much.</h2>
-    <p class="intro">Tamoz can say "cool" or "open the vents". It never chooses a fan speed or a setpoint. Your site decides which actions it may take at all.</p>
+    <h2>AI reasons. Engineering rules govern.</h2>
+    <p class="intro">Read-only first. A first pilot reads your data and changes nothing. Existing safety systems stay independent. Any future machine action requires site-specific validation and authorization.</p>
     <div class="rules">
       <div class="rule-col" style="--c:var(--clear)"><h3>Does on its own</h3><ul>
-        <li>Filters false alarms and logs them</li><li>Alerts people in the order you set</li><li>Takes small pre-approved actions, such as restarting a charger or starting an aerator</li></ul></div>
+        <li>Flags likely false alarms and logs why. Your alarm system still shows them</li><li>Alerts people in the order your site sets</li><li>Once validated: small actions from your approved list, such as starting a standby pump</li></ul></div>
       <div class="rule-col" style="--c:var(--lantern)"><h3>Asks a person first</h3><ul>
-        <li>Anything your site marks as risky</li><li>Decisions with regulatory weight, such as releasing or quarantining a pharma load</li><li>Approval means tapping a button. A spoken "yes" doesn't count</li></ul></div>
+        <li>Anything your site marks as risky, such as stopping an oven <span style="white-space:nowrap">mid-run</span></li><li>Any action your site hasn't approved in advance</li><li>Approval is a button press. A spoken “yes” doesn't count</li></ul></div>
       <div class="rule-col" style="--c:var(--alarm)"><h3>Never does</h3><ul>
         <li>Sets speeds, setpoints or other control values</li><li>Takes a risky action on missing or stale data</li><li>Replaces your required alarm or safety systems</li></ul></div>
     </div>
     <dl class="facts">
       <div><dt>Beside your alarm</dt><dd>The system you already have stays primary and untouched.</dd></div>
-      <div><dt>Off-site by design</dt><dd>It runs on separate power and network, so it notices when a site goes quiet.</dd></div>
+      <div><dt>Runs where you need it</dt><dd>Planned for on-premises, edge and hybrid.</dd></div>
       <div><dt>A full record</dt><dd>Who was told what, when, and what the readings did next.</dd></div>
     </dl>
   </div>
@@ -300,7 +300,7 @@
     <dl class="faq">
       <div><dt>Does Tamoz replace our alarm system?</dt><dd>No. Your required alarm and safety systems stay primary. Tamoz adds a layer that follows each case through to the outcome.</dd></div>
       <div><dt>Do we need new sensors?</dt><dd>Often only a few. Tamoz reads what you already have and can add low-cost retrofits where needed, such as current clamps that prove a fan is really running.</dd></div>
-      <div><dt>Where does it run?</dt><dd>Off-site, on power and a network separate from your site. That's how a site that goes silent becomes a warning rather than a blind spot.</dd></div>
+      <div><dt>Where does it run?</dt><dd>Planned for on-premises, edge and hybrid. We agree on the setup with you before a pilot.</dd></div>
       <div><dt>Can the AI change our setpoints?</dt><dd>No. It chooses from actions you've approved. Fixed rules and device firmware control how far each action goes.</dd></div>
       <div><dt>Can it handle vibration or other high-frequency signals?</dt><dd>Not as raw waveforms. It works with values such as RMS and trends, so high-frequency data needs extraction at the edge or an existing condition-monitoring system upstream.</dd></div>
       <div><dt>Who owns the data?</dt><dd>You do.</dd></div>
