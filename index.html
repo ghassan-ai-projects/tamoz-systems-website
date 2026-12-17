@@ -325,7 +325,8 @@
   <div class="wrap contact">
     <div>
       <h2>Have a site that can't wait until morning?</h2>
-      <p class="intro">Tell us what you run and who takes the alarm at 3 a.m. We'll tell you honestly whether a pilot makes sense.</p>
+      <p class="intro">Tell us what you run and who takes the alarm at 3 a.m. We'll tell you honestly whether a pilot makes sense, even if the answer is no.</p>
+      <p class="sign"><span>Machines already alert us.</span> <span>Now help them understand and act.</span></p>
     </div>
     <form id="pilotForm" action="https://formspree.io/f/mjywbebj" method="POST">
       <input type="hidden" name="_subject" value="Pilot request from tamoz-systems.com (homepage)">
@@ -335,12 +336,9 @@
         <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
       </div>
-      <div class="two">
-        <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div>
-        <div class="field"><label for="f-site">What do you run?</label>
-          <select id="f-site" name="site"><option>Factory or production line</option><option>Belt conveyor</option><option>Pig or poultry barns</option><option>Fish farm</option><option>EV charging</option><option>Data centre</option><option>Water or heating utility</option><option>Supermarket or cold storage</option><option>Pharma cold chain</option><option>Something else</option></select></div>
-      </div>
-      <div class="field"><label for="f-msg">What happens when an alarm goes off today?</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+      <div class="field"><label for="f-site">What do you run?</label>
+        <select id="f-site" name="site"><option value="">Please choose</option><option>Belt conveyors</option><option>Presses and moulding machines</option><option>Compressed air</option><option>Ovens and heat treatment</option><option>Machine tools</option><option>Packaging line</option><option>Water, heating or cooling</option><option>Something else</option></select></div>
+      <div class="field"><label for="f-msg">What happens today when an alarm goes off at night?</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
       <p class="form-note">We use your details only to answer this request. The form is delivered by Formspree. See our <a href="/privacy.html">privacy policy</a>.</p>
       <button class="btn" type="submit">Request a pilot</button>
       <p class="form-status" id="formStatus" role="status" hidden></p>
@@ -359,7 +357,7 @@
     </section>
     <div class="foot-end">
       <a class="logo" href="#top" aria-label="Tamoz, back to top"><svg role="img" aria-hidden="true"><use href="#tamoz-logo"/></svg></a>
-      <p>The night shown in the animation is an example. Its scenarios and readings are illustrative.</p>
+      <p>The night in the animation is an example. Its events and readings are invented, not taken from a real site.</p>
     </div>
     <nav class="foot-nav" aria-label="Footer">
       <a href="#how">How it works</a>
@@ -1327,7 +1325,7 @@
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
       const res = await fetch(pilotForm.action, { method: 'POST', body: new FormData(pilotForm), headers: { Accept: 'application/json' } });
-      if (res.ok) { pilotForm.reset(); say("Thanks. Your request has been sent, and we'll reply by email.", true); return; }
+      if (res.ok) { pilotForm.reset(); say("Thank you, your message has arrived. A person will read it and answer by email.", true); return; }
       const data = await res.json().catch(() => ({}));
       say((data.errors || []).map(x => x.message).join(' ') || "Something went wrong and your request wasn't sent. Please try again.", false);
     } catch {

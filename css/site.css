@@ -276,6 +276,8 @@ h1{margin:0;font-weight:400;font-size:clamp(44px,5.4vw,80px);line-height:1.02;le
 .contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gut);align-items:start}
 .contact h2{max-width:14ch}
 .contact .intro{margin-top:28px}
+.contact .sign{margin:clamp(28px,3vw,44px) 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.16);max-width:44ch;font-size:16px;line-height:1.5;color:var(--panel-fg)}
+.contact .sign span{display:block}
 #pilotForm{display:flex;flex-direction:column;gap:22px;align-items:flex-start;min-width:0}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px var(--gut);width:100%}
 .field{display:flex;flex-direction:column;gap:6px;width:100%;min-width:0}
@@ -414,6 +416,7 @@ h1{margin:0;font-weight:400;font-size:clamp(44px,5.4vw,80px);line-height:1.02;le
   .flow li::before{margin-bottom:16px}
   .flow .ico{width:100px;height:75px;margin-bottom:18px}
   .rules,.facts,.pilot,.contact,.two{grid-template-columns:minmax(0,1fr)}
+  .contact{row-gap:44px}
   .rules{gap:40px}
   .cases{grid-template-columns:minmax(0,1fr);gap:48px}
   .case.wide,.case:nth-child(n){grid-column:auto}
