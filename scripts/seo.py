@@ -29,16 +29,16 @@ ORG = {
     "name": "Tamoz",
     "url": SITE,
     "logo": {"@type": "ImageObject", "url": SITE + "img/icon-512.png", "width": 512, "height": 512},
-    "description": "Tamoz is an AI operator for IoT sensors and physical equipment. It watches sensor data, "
-                   "works out what each change means, acts within fixed limits and asks a person before anything risky.",
+    "description": "An intelligence layer for industrial machines. AI agents that investigate equipment faults "
+                   "and coordinate responses. A software layer for existing monitoring and control systems.",
     # Fill only once confirmed: "legalName", "email", "address", "foundingDate", "sameAs"
 }
 
 CONFIG = {
     "homepage": {
-        "title": "Tamoz – AI Operator for IoT Sensors and Equipment Alarms",
-        "description": "Tamoz watches your sensor data around the clock, works out what each alarm means, "
-                       "acts within fixed limits and asks a person before anything risky.",
+        "title": "Tamoz – An intelligence layer for industrial machines",
+        "description": "AI agents that investigate equipment faults and coordinate responses. "
+                       "A software layer for existing monitoring and control systems.",
         "h1_prefix": "Tamoz: ",
     },
     "manufacturing": {

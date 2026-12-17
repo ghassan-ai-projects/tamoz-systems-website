@@ -1,6 +1,6 @@
 # Tamoz
 
-> Tamoz is an AI operator for IoT sensors and physical equipment. It watches sensor data around the clock, works out what each change means, acts within fixed limits and asks a person before anything risky. It runs beside a site's existing alarm system, not instead of it, and keeps a case open until the readings show the problem is gone. Tamoz is in early development and is looking for its first pilot partners. The website is in English.
+> Tamoz is an intelligence layer for industrial machines. AI agents that investigate equipment faults and coordinate responses. A software layer for existing monitoring and control systems. Tamoz is in early development and is looking for its first pilot partners. The website is in English.
 
 ## Key facts
 
