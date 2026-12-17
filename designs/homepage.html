@@ -189,24 +189,24 @@
 <section class="sec" id="problem">
   <div class="wrap">
     <p class="eyebrow">The gap</p>
-    <h2>Most equipment disasters aren't sensor failures.</h2>
-    <p class="intro">The sensors usually worked. What failed came after the alarm. Tamoz is built for that stretch, between the first signal and the problem actually being solved.</p>
+    <h2>An alarm is not a resolved incident.</h2>
+    <p class="intro">Someone has to understand the situation, coordinate the response and confirm recovery. Much of this work still depends on human attention and expertise. At 3 a.m., both are in short supply.</p>
     <div class="table-scroll">
     <table class="gap">
       <thead><tr><th scope="col">What goes wrong</th><th scope="col">What it looks like</th><th scope="col">What Tamoz is built to do</th></tr></thead>
       <tbody>
-        <tr><th scope="row">The alarm is accepted, and nothing happens</th>
-          <td>Nordhausen, Germany, 2022: 2,089 pigs died after a ventilation fan failed. The on-call employee accepted the alarm but did not drive to the barn.<a class="ref" href="#sources">1</a></td>
-          <td>Keep watching after someone replies. If the readings don't recover, alert the next person.</td></tr>
-        <tr><th scope="row">The alarm is off or set wrong</th>
-          <td>Cleveland, USA, 2018: more than 4,000 eggs and embryos were lost while a storage tank's remote alarm was turned off.<a class="ref" href="#sources">2</a> UK, 2020: 27,249 chickens died in a shed where the alarm sounded at 37 °C instead of 27 °C.<a class="ref" href="#sources">3</a></td>
-          <td>Read the sensors independently of the site's alarm, and treat a silent site as a warning in its own right.</td></tr>
-        <tr><th scope="row">So many alarms that people stop reacting</th>
-          <td>Across millions of pharma shipments, ELPRO found a true temperature excursion behind fewer than 10% of alerts.<a class="ref" href="#sources">4</a></td>
-          <td>Check for harmless explanations and state how sure it is before anyone gets called.</td></tr>
+        <tr><th scope="row">Answered, but not solved</th>
+          <td>02:10: someone replies “on my way”. 02:25: the next alarm arrives. 03:00: nobody knows if the first machine recovered.</td>
+          <td>Keep the case open after the reply. If the readings don't recover, call the next person.</td></tr>
+        <tr><th scope="row">Too many alarms to read</th>
+          <td>About 12 new alarms an hour is the most an operator can manage long term. In poor systems, peaks can exceed 250 in ten minutes.<a class="ref" href="#sources">1</a></td>
+          <td>Look for harmless causes first. Then call a person with one clear case, and say how sure it is.</td></tr>
         <tr><th scope="row">Slow trouble nobody connects</th>
-          <td>A chiller or a pump drifts for days without crossing a limit, then fails at the worst possible hour.</td>
-          <td>Follow trends over time and remember how similar cases ended, so the problem reaches a person in working hours.</td></tr>
+          <td>A pump runs a little warmer every day. No limit is crossed. Then it stops in the middle of a shift, and that's the first alarm.</td>
+          <td>Follow trends over days, so a person hears about it during working hours.</td></tr>
+        <tr><th scope="row">Silence that looks like calm</th>
+          <td>03:00, no alarms, a quiet night. One sensor stopped sending at 01:30.</td>
+          <td>Treat a silent sensor as a warning, and tell someone.</td></tr>
       </tbody>
     </table>
     </div>
@@ -259,8 +259,8 @@
       <a class="case feature" href="/use-cases/belt-conveyors.html"><img src="/img/case-belt-conveyors.jpg" alt="" width="1000" height="548" loading="lazy" decoding="async"><div class="feat"><p class="chip">Case study · simulation</p><h3>Belt conveyors: catch a failing drive before it strands a loaded belt</h3><p>On a simulated 60 m conveyor with three drives, Tamoz flagged a drying bearing 4 h 49 min before its trip, emptied the belt and stopped the drive by plan. Seven fault stories, each graded against doing nothing.</p><span class="go">Read the case study</span></div></a>
       <article class="case wide"><picture><source media="(min-width:861px)" srcset="/img/case-barns-wide.webp" width="1853" height="540"><img src="/img/case-barns.webp" alt="" width="716" height="440" loading="lazy" decoding="async"></picture><h3>Pig and poultry barns</h3><p>When ventilation fails, animals can die within hours. Tamoz follows temperature, CO₂ and fan current, alerts people in order and opens emergency vents if you've approved that action.</p></article>
       <article class="case"><img src="/img/case-fish-farms.webp" alt="" width="907" height="540" loading="lazy" decoding="async"><h3>Fish farms</h3><p>Oxygen can fall fast overnight. Tamoz starts aerators within set limits and confirms the pond recovers.</p></article>
-      <article class="case"><img src="/img/case-ev-charging.webp" alt="" width="907" height="540" loading="lazy" decoding="async"><h3>EV charging networks</h3><p>A Techniche study of 5,000 chargers found 70% of malfunctions could be fixed remotely.<a class="ref" href="#sources">5</a> Tamoz restarts within limits and sends a technician only when needed.</p></article>
-      <article class="case"><img src="/img/case-data-centres.webp" alt="" width="907" height="540" loading="lazy" decoding="async"><h3>Data centres</h3><p>Germany's Energy Efficiency Act sets efficiency targets for existing sites from mid-2027.<a class="ref" href="#sources">6</a> Tamoz connects slow cooling trends and raises them before an alarm fires.</p></article>
+      <article class="case"><img src="/img/case-ev-charging.webp" alt="" width="907" height="540" loading="lazy" decoding="async"><h3>EV charging networks</h3><p>A Techniche study of 5,000 chargers found 70% of malfunctions could be fixed remotely.<a class="ref" href="#sources">2</a> Tamoz restarts within limits and sends a technician only when needed.</p></article>
+      <article class="case"><img src="/img/case-data-centres.webp" alt="" width="907" height="540" loading="lazy" decoding="async"><h3>Data centres</h3><p>Germany's Energy Efficiency Act sets efficiency targets for existing sites from mid-2027.<a class="ref" href="#sources">3</a> Tamoz connects slow cooling trends and raises them before an alarm fires.</p></article>
       <article class="case"><img src="/img/case-water-heating.webp" alt="" width="907" height="540" loading="lazy" decoding="async"><h3>Water and heating utilities</h3><p>Few people cover the night. Tamoz separates real faults from lost links, refuses to act on missing data and calls the on-call technician.</p></article>
       <article class="case"><img src="/img/case-cold-storage.webp" alt="" width="907" height="540" loading="lazy" decoding="async"><h3>Supermarkets and cold storage</h3><p>Open doors and deliveries set off alarms that aren't faults. Tamoz checks the door, the compressor and the schedule before anyone gets a call.</p></article>
       <article class="case wide"><picture><source media="(min-width:861px)" srcset="/img/case-pharma-wide.webp" width="1853" height="540"><img src="/img/case-pharma.webp" alt="" width="716" height="440" loading="lazy" decoding="async"></picture><h3>Pharma cold chain</h3><p>Most temperature alerts turn out not to be true excursions.<a class="ref" href="#sources">4</a> Tamoz checks each one, compares loggers and drafts the deviation report. Release or quarantine stays with your quality team.</p></article>
@@ -341,12 +341,10 @@
     <section id="sources" aria-label="Sources">
       <h2>Sources</h2>
       <ol>
-        <li><a href="https://www.topagrar.com/schwein/news/mitarbeiter-der-van-asten-tierzucht-vor-gericht-wegen-2000-toter-schweine-d-13540284.html">top agrar, trial opening</a> and <a href="https://www.volksstimme.de/panorama/tod-von-2000-schweinen-gericht-behalt-sich-geldstrafe-vor-3751759">Volksstimme, court outcome</a></li>
-        <li><a href="https://www.nbcnews.com/news/amp/ncna962341">NBC News on the University Hospitals tank failure</a></li>
-        <li><a href="https://www.itv.com/news/central/2022-04-28/company-fined-44k-after-27000-chickens-die-due-to-ventilation-failure">ITV News, April 2022</a></li>
-        <li><a href="https://www.elpro.com/en/learn/documenting-temperature-excursions">ELPRO, documenting temperature excursions</a></li>
+        <li><a href="https://www.chemengonline.com/alarm-management-numbers/">Chemical Engineering, Alarm Management by the Numbers</a></li>
         <li><a href="https://www.electronicspecifier.com/industries/automotive/techniche-s-study-highlights-prevalent-problems-for-ev-charging/">Electronic Specifier on the Techniche study</a></li>
         <li><a href="https://www.cloudmagazin.com/en/2026/07/06/enefg-amendment-eases-data-center-efficiency-rules/">cloudmagazin on the EnEfG amendment, July 2026</a></li>
+        <li><a href="https://www.elpro.com/en/learn/documenting-temperature-excursions">ELPRO, documenting temperature excursions</a></li>
       </ol>
     </section>
     <div class="foot-end">
