@@ -11,8 +11,8 @@
 - Deployment: software on top of existing monitoring and control systems. Planned for on-premises, edge and hybrid; the setup is agreed before a pilot.
 - Data: the customer owns the data.
 - Use cases: belt conveyors (case study in simulation), presses and moulding machines, compressed air, curing oven quality.
-- Pilot: prepare (up to 4 weeks) → install read-only sensors and a gateway (1 day) → shadow mode with weekly reports (about 6 weeks) → live alerts in parallel with the existing alarm (3 months or more) → first approved action after drills pass.
-- Pilot success criteria: catches every drill at least as fast as the existing alarm; fewer than one false alarm a week after tuning; every alert ends with a confirmed recovery; no interference with existing systems.
+- Pilot: prepare (up to 4 weeks: site visit, call list, the subsystem is modelled and its faults rehearsed in simulation; no hardware is installed) → watch (about 6 weeks: read-only evaluation, no alerts, a weekly look at what Tamoz would have said) → respond (3 months or more: real alerts beside the existing alarm) → act (future authorized machine actions, not part of the first pilot).
+- What a pilot measures: time to understand, time to coordinate a response, time to confirmed recovery. No results from a real site exist yet.
 
 ## Pages
 
