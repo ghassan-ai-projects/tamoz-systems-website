@@ -10,7 +10,7 @@
 - Safety limits: AI reasons, engineering rules govern. Read-only first: a first pilot reads data and changes nothing. Existing safety systems stay independent. Any future machine action requires site-specific validation and authorization. Tamoz never sets speeds, setpoints or other control values, never takes a risky action on missing or stale data, and never replaces required alarm or safety systems. Risky actions need a person to approve by pressing a button.
 - Deployment: software on top of existing monitoring and control systems. Planned for on-premises, edge and hybrid; the setup is agreed before a pilot.
 - Data: the customer owns the data.
-- Use cases: pig and poultry barns (ventilation), fish farms (oxygen), EV charging networks (remote restarts), data centres (cooling trends), water and heating utilities, supermarkets and cold storage, pharma cold chain (temperature excursions, deviation reports).
+- Use cases: belt conveyors (case study in simulation), presses and moulding machines, compressed air, curing oven quality.
 - Pilot: prepare (up to 4 weeks) → install read-only sensors and a gateway (1 day) → shadow mode with weekly reports (about 6 weeks) → live alerts in parallel with the existing alarm (3 months or more) → first approved action after drills pass.
 - Pilot success criteria: catches every drill at least as fast as the existing alarm; fewer than one false alarm a week after tuning; every alert ends with a confirmed recovery; no interference with existing systems.
 

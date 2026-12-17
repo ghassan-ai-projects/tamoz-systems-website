@@ -253,17 +253,13 @@
 <section class="sec" id="use-cases">
   <div class="wrap">
     <p class="eyebrow">Use cases</p>
-    <h2>One agent for many kinds of equipment</h2>
-    <p class="intro">A new kind of site is added as configuration, without changing the core.</p>
+    <h2>The events that fill a night shift</h2>
+    <p class="intro">Example situations, not customers. Pick one and watch it play out in the animation above.</p>
     <div class="cases">
-      <a class="case feature" href="/use-cases/belt-conveyors.html"><img src="/img/case-belt-conveyors.jpg" alt="" width="1000" height="548" loading="lazy" decoding="async"><div class="feat"><p class="chip">Case study · simulation</p><h3>Belt conveyors: catch a failing drive before it strands a loaded belt</h3><p>On a simulated 60 m conveyor with three drives, Tamoz flagged a drying bearing 4 h 49 min before its trip, emptied the belt and stopped the drive by plan. Seven fault stories, each graded against doing nothing.</p><span class="go">Read the case study</span></div></a>
-      <article class="case wide"><picture><source media="(min-width:861px)" srcset="/img/case-barns-wide.webp" width="1853" height="540"><img src="/img/case-barns.webp" alt="" width="716" height="440" loading="lazy" decoding="async"></picture><h3>Pig and poultry barns</h3><p>When ventilation fails, animals can die within hours. Tamoz follows temperature, CO₂ and fan current, alerts people in order and opens emergency vents if you've approved that action.</p></article>
-      <article class="case"><img src="/img/case-fish-farms.webp" alt="" width="907" height="540" loading="lazy" decoding="async"><h3>Fish farms</h3><p>Oxygen can fall fast overnight. Tamoz starts aerators within set limits and confirms the pond recovers.</p></article>
-      <article class="case"><img src="/img/case-ev-charging.webp" alt="" width="907" height="540" loading="lazy" decoding="async"><h3>EV charging networks</h3><p>A Techniche study of 5,000 chargers found 70% of malfunctions could be fixed remotely.<a class="ref" href="#sources">2</a> Tamoz restarts within limits and sends a technician only when needed.</p></article>
-      <article class="case"><img src="/img/case-data-centres.webp" alt="" width="907" height="540" loading="lazy" decoding="async"><h3>Data centres</h3><p>Germany's Energy Efficiency Act sets efficiency targets for existing sites from mid-2027.<a class="ref" href="#sources">3</a> Tamoz connects slow cooling trends and raises them before an alarm fires.</p></article>
-      <article class="case"><img src="/img/case-water-heating.webp" alt="" width="907" height="540" loading="lazy" decoding="async"><h3>Water and heating utilities</h3><p>Few people cover the night. Tamoz separates real faults from lost links, refuses to act on missing data and calls the on-call technician.</p></article>
-      <article class="case"><img src="/img/case-cold-storage.webp" alt="" width="907" height="540" loading="lazy" decoding="async"><h3>Supermarkets and cold storage</h3><p>Open doors and deliveries set off alarms that aren't faults. Tamoz checks the door, the compressor and the schedule before anyone gets a call.</p></article>
-      <article class="case wide"><picture><source media="(min-width:861px)" srcset="/img/case-pharma-wide.webp" width="1853" height="540"><img src="/img/case-pharma.webp" alt="" width="716" height="440" loading="lazy" decoding="async"></picture><h3>Pharma cold chain</h3><p>Most temperature alerts turn out not to be true excursions.<a class="ref" href="#sources">4</a> Tamoz checks each one, compares loggers and drafts the deviation report. Release or quarantine stays with your quality team.</p></article>
+      <a class="case feature" href="/use-cases/belt-conveyors.html"><img src="/img/case-belt-conveyors.jpg" alt="" width="1000" height="548" loading="lazy" decoding="async"><div class="feat"><p class="chip">Case study · simulation</p><h3>One fault. Two outcomes.</h3><p>The same simulated conveyor, the same failing bearing. Left alone, the drive fails, the others trip and the loaded belt cannot restart. With Tamoz, the drive is stopped by plan, the belt is cleared and work resumes at reduced feed.</p><p class="fine">Synthetic data. Approvals were automated in the demonstration.</p><span class="go">See the two outcomes</span></div></a>
+      <article class="case"><img src="/img/case-press-hall.webp" alt="" width="906" height="540" loading="lazy" decoding="async"><h3>Presses and moulding machines</h3><p>A cooling pump trips at night. Tamoz calls the right person, can start the standby pump from your approved list, and waits until the machine recovers.</p><button type="button" data-jump="0">Watch the press hall</button></article>
+      <article class="case"><img src="/img/case-compressed-air.webp" alt="" width="906" height="540" loading="lazy" decoding="async"><h3>Compressed air</h3><p>Air use in idle hours can point to a leak. Tamoz compares the flow with the shift plan, tells a person and suggests a leak search.</p><button type="button" data-jump="1">Watch the air system</button></article>
+      <article class="case"><img src="/img/case-curing-oven.webp" alt="" width="906" height="540" loading="lazy" decoding="async"><h3>Curing oven quality</h3><p>An oven drifts out of spec. Tamoz compares sensors, flags the batch and drafts the report. Scrap or release stays with your quality team.</p><button type="button" data-jump="6">Watch the curing oven</button></article>
     </div>
   </div>
 </section>
@@ -325,7 +321,7 @@
       <div class="two">
         <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization"></div>
         <div class="field"><label for="f-site">What do you run?</label>
-          <select id="f-site" name="site"><option>Pig or poultry barns</option><option>Fish farm</option><option>EV charging</option><option>Data centre</option><option>Water or heating utility</option><option>Supermarket or cold storage</option><option>Pharma cold chain</option><option>Something else</option></select></div>
+          <select id="f-site" name="site"><option>Factory or production line</option><option>Belt conveyor</option><option>Pig or poultry barns</option><option>Fish farm</option><option>EV charging</option><option>Data centre</option><option>Water or heating utility</option><option>Supermarket or cold storage</option><option>Pharma cold chain</option><option>Something else</option></select></div>
       </div>
       <div class="field"><label for="f-msg">What happens when an alarm goes off today?</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
       <p class="form-note">We use your details only to answer this request. The form is delivered by Formspree. See our <a href="/privacy.html">privacy policy</a>.</p>
@@ -342,9 +338,6 @@
       <h2>Sources</h2>
       <ol>
         <li><a href="https://www.chemengonline.com/alarm-management-numbers/">Chemical Engineering, Alarm Management by the Numbers</a></li>
-        <li><a href="https://www.electronicspecifier.com/industries/automotive/techniche-s-study-highlights-prevalent-problems-for-ev-charging/">Electronic Specifier on the Techniche study</a></li>
-        <li><a href="https://www.cloudmagazin.com/en/2026/07/06/enefg-amendment-eases-data-center-efficiency-rules/">cloudmagazin on the EnEfG amendment, July 2026</a></li>
-        <li><a href="https://www.elpro.com/en/learn/documenting-temperature-excursions">ELPRO, documenting temperature excursions</a></li>
       </ol>
     </section>
     <div class="foot-end">
@@ -1302,7 +1295,12 @@
   const paintBar = () => bar.classList.toggle('over', opening.getBoundingClientRect().bottom > 56);
   addEventListener('scroll', paintBar, { passive: true }); addEventListener('resize', paintBar); paintBar();
 
-  // The form has no inbox behind it yet: say so instead of pretending to send.
+  document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
+    if (!reduce) { playing = true; paintToggle(); }
+    seek(+b.dataset.jump);
+    document.getElementById('top').scrollIntoView();
+  }));
+
   /* pilot form: Formspree via fetch, no third-party script. Without JS the form posts directly. */
   const pilotForm = document.getElementById('pilotForm');
   pilotForm.addEventListener('submit', async e => {
