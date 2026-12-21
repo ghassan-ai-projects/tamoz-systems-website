@@ -1,10 +1,11 @@
-/* Tamoz privacy consent: banner + settings dialog + Google Tag Manager with Consent Mode v2.
+/* Tamoz privacy consent: banner + settings dialog + Google Analytics 4 (direct) or
+   Google Tag Manager, with Consent Mode v2.
    No dependencies.
 
    Categories
      necessary   always on: stores this choice (localStorage "tamoz-consent", 12 months).
                  Strictly necessary, so it needs no consent itself (§ 25 (2) no. 2 TDDDG).
-     statistics  Google Analytics 4 (via GTM)                  -> analytics_storage
+     statistics  Google Analytics 4 (GA_ID direct, or via GTM)  -> analytics_storage
      marketing   Google Ads, Meta Pixel, LinkedIn Insight Tag  -> ad_storage, ad_user_data, ad_personalization
 
    Nothing from Google, Meta or LinkedIn loads before consent. GTM itself is loaded only once
@@ -29,7 +30,7 @@
    so already-running scripts stop. Third-party cookies (on google.com, facebook.com,
    linkedin.com) can only be deleted by the visitor in their browser.
 
-   While no tool is installed (GTM_ID empty and no gated tag in the page) there is no banner,
+   While no tool is installed (GA_ID and GTM_ID empty, no gated tag in the page) there is no banner,
    the settings buttons stay hidden and an older stored choice is deleted.
 
    Adding a tool: describe it in privacy.html and in CATEGORIES, then bump VERSION so
@@ -37,9 +38,10 @@
 (function () {
   'use strict';
 
+  var GA_ID = 'G-MQSLPWFSFK';  // e.g. 'G-XXXXXXXXXX'; loaded directly after "Statistics" consent
   var GTM_ID = '';            // e.g. 'GTM-XXXXXXX'; empty = no GTM is loaded
   var KEY = 'tamoz-consent';
-  var VERSION = 2;            // bump to ask everyone again
+  var VERSION = 3;            // bump to ask everyone again
   var MAX_AGE = 365 * 24 * 60 * 60 * 1000;
   var PRIVACY = '/privacy.html';
 
@@ -62,7 +64,14 @@
 
   var legal = /^\/(imprint|privacy)(\.html)?$/.test(location.pathname);
   var current = read();
-  var banner, overlay, dialog, lastFocus, gtmLoaded = false;
+  var banner, overlay, dialog, lastFocus, gtmLoaded = false, gaLoaded = false;
+
+  // A category is offered only when a tool for it is installed.
+  function hasTool(id) {
+    return !!GTM_ID || (id === 'statistics' && !!GA_ID) ||
+      !!document.querySelector('script[type="text/plain"][data-consent="' + id + '"]');
+  }
+  function active() { return CATEGORIES.filter(function (cat) { return hasTool(cat.id); }); }
 
   /* ---------- Google Consent Mode v2: defaults before anything loads ---------- */
   window.dataLayer = window.dataLayer || [];
@@ -102,6 +111,18 @@
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
+    document.head.appendChild(s);
+  }
+
+  // Google Analytics 4 without GTM: only after "Statistics" consent.
+  function loadGA() {
+    if (gaLoaded || !GA_ID || !current || !current.statistics) return;
+    gaLoaded = true;
+    gtag('js', new Date());
+    gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
     document.head.appendChild(s);
   }
 
@@ -155,6 +176,7 @@
     gtag('consent', 'update', signals(current));
     window.dataLayer.push({ event: 'tamoz_consent', consent: choice(current) });
     loadGTM();
+    loadGA();
     activate();
   }
 
@@ -182,7 +204,7 @@
   }
   function all(on) {
     var c = {};
-    CATEGORIES.forEach(function (cat) { c[cat.id] = on; });
+    active().forEach(function (cat) { c[cat.id] = on; });
     return c;
   }
 
@@ -208,7 +230,7 @@
         (blocking ? ' aria-modal="true"' : '') + ' aria-labelledby="tc-title" aria-describedby="tc-text" tabindex="-1">' +
         '<p class="tc-eyebrow">Privacy</p>' +
         '<h2 class="tc-title" id="tc-title">Cookies</h2>' +
-        '<p class="tc-text" id="tc-text">We use cookies for statistics and marketing, but only if you agree. You can change your choice any time under “Privacy settings”. ' +
+        '<p class="tc-text" id="tc-text">We use cookies for ' + active().map(function (c) { return c.title.toLowerCase(); }).join(' and ') + ', but only if you agree. You can change your choice any time under “Privacy settings”. ' +
           '<a href="' + PRIVACY + '">Privacy policy</a> · <a href="/imprint.html">Imprint</a></p>' +
         '<div class="tc-actions">' +
           '<button type="button" class="tc-btn tc-btn--quiet" data-tc="settings">Settings</button>' +
@@ -271,7 +293,7 @@
           '<p class="tc-text">You can change this any time. Details in the <a href="' + PRIVACY + '#cookies">privacy policy</a>.</p>' +
           row('necessary', 'Necessary',
             'Remembers your choice.', true) +
-          CATEGORIES.map(function (c) { return row(c.id, c.title, c.text, false); }).join('') +
+          active().map(function (c) { return row(c.id, c.title, c.text, false); }).join('') +
           '<div class="tc-actions">' +
             '<button type="button" class="tc-btn tc-btn--quiet" data-tc="save">Save selection</button>' +
             '<button type="button" class="tc-btn" data-tc="reject">Reject optional</button>' +
@@ -293,7 +315,7 @@
   function openSettings() {
     if (!dialog) buildDialog();
     var c = current || {};
-    CATEGORIES.forEach(function (cat) {
+    active().forEach(function (cat) {
       dialog.querySelector('[data-cat="' + cat.id + '"]').checked = !!c[cat.id];
     });
     lastFocus = document.activeElement;
@@ -317,14 +339,14 @@
     else if (action === 'reject') decide(all(false));
     else if (action === 'save') {
       var c = {};
-      CATEGORIES.forEach(function (cat) { c[cat.id] = dialog.querySelector('[data-cat="' + cat.id + '"]').checked; });
+      active().forEach(function (cat) { c[cat.id] = dialog.querySelector('[data-cat="' + cat.id + '"]').checked; });
       decide(c);
     }
   }
 
   // Nothing to ask about until a tool is installed: no banner, no settings, nothing stored.
   function installed() {
-    return !!GTM_ID || !!document.querySelector('script[type="text/plain"][data-consent]');
+    return active().length > 0;
   }
 
   function init() {
